@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='32' fill='%231f5c57'/><text x='50%' y='56%' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='28' fill='white'>NB</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f6f3ed; --paper:#fffdf9; --ink:#1e1d1a; --muted:#5d5a53; --faint:#8a867d;
@@ -207,6 +207,35 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .pager b{font-family:var(--serif);font-weight:500;font-size:20px}
 .pager a:hover b{color:var(--accent)}
 @media print{.js .page{display:block}.pager{display:none}}
+
+/* simpler + bolder */
+h1,h2{font-weight:700;letter-spacing:-.02em}
+h3,h4{font-weight:600}
+.hero h1{font-size:clamp(36px,5vw,58px);max-width:16ch}
+h2{font-size:clamp(34px,4.4vw,46px)}
+.serif,.grad{font-style:normal;color:var(--accent)}
+.proj-feat,.proj-list{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.proj{display:flex;flex-direction:column;gap:8px;padding:22px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r)}
+.proj.hide,.proj.is-feat{display:none}
+#projList.filtering .proj.is-feat:not(.hide){display:flex}
+.proj h3{font-size:24px;font-weight:700}
+.proj .hook{margin:2px 0 6px}
+.p-right .stack{margin:0}
+.proj-sub{margin:28px 0 12px}
+.svc,.skill{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.svc h3,.skill h3{font-size:21px;font-weight:700;margin-bottom:10px}
+.svc-grid,.skill-grid{gap:16px}
+.yt{display:inline-block;margin-top:6px;font-weight:600}
+.job h3{font-size:22px;font-weight:700}
+.courses{margin-top:28px}
+.courses summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.courses .course-grid{margin-top:20px}
+.edu-main h3{font-size:24px;font-weight:700}
+.beyond{grid-template-columns:repeat(2,1fr)}
+.bx{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.big{font-weight:500}
+@media (max-width:900px){.proj-feat,.proj-list{grid-template-columns:1fr}}
+a.bx{color:var(--ink);display:block}a.bx:hover{border-color:var(--accent);text-decoration:none}
 </style>
 </head>
 <body>
@@ -241,8 +270,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="hero-grid">
       <div>
         <p class="hello">Hi, I'm Nilan.</p>
-        <h1>I turn business data into clear reports, dashboards and AI tools that people actually use.</h1>
-        <p class="lead">I'm a <b>BCIT Business IT graduate</b> with an AI specialization, based in Burnaby. I work in digital, sales and finance reporting at an arcade, and I run my own small consultancy, <b>Nylan Digital Solutions</b>.</p>
+        <h1>I turn business data into reports, dashboards and AI tools.</h1>
+        <p class="lead"><b>BCIT Business IT graduate</b>, AI specialization. Based in Burnaby.</p>
         <span class="status">Open to data, AI and business analyst roles · Vancouver or remote</span>
         <div class="cta-row">
           <a class="btn primary" href="#work">See my projects</a>
@@ -278,7 +307,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
 
 <div class="proj-block">
-      <p class="proj-intro">I turn business data into dashboards and decisions, and build <b>AI systems</b> on top: agents, RAG, MCP and automation, plus the finance and web work around them.</p>
       <h3 class="proj-sub" id="featHead">Featured <span>8 projects that show how I turn data into decisions and build, test and ship AI systems</span></h3>
       <div class="proj-feat" id="projFeat">
 <article class="proj" data-cat="data">
@@ -289,7 +317,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="p-links"><a href="https://nilanbeigibeigi.github.io/ai-adoption-dashboard/" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/nilanbeigibeigi/ai-adoption-dashboard" target="_blank" rel="noopener">Code ↗</a></div>
   </div>
   <div class="p-right">
-    <p>A Power BI report and live web dashboard on synthetic data for a fictional 320-person company. It found about 15,400 hours saved and a 6.1× return on seat cost, but 38% of paid seats unused, about $9,600 a month wasted. The data model is built as code (TMDL) with 13 DAX measures.</p>
     <p class="stack">Power BI · DAX · TMDL · Python · D3.js</p>
   </div>
 </article>
@@ -301,7 +328,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="p-links"><a href="https://github.com/nilanbeigibeigi/shiftmate" target="_blank" rel="noopener">Code ↗</a></div>
   </div>
   <div class="p-right">
-    <p>Searches store policies, checks stock, logs incidents and drafts purchase orders that a manager approves. On a 12-scenario test, tool-selection accuracy rose from 83% to 92% when I switched models.</p>
     <p class="stack">Python · Tool calling · RAG · Ollama</p>
   </div>
 </article>
@@ -313,7 +339,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="p-links"><a href="https://github.com/nilanbeigibeigi/policypilot" target="_blank" rel="noopener">Code ↗</a></div>
   </div>
   <div class="p-right">
-    <p>A local RAG assistant that cites the exact policy section and says “I don&#x27;t know” when the documents don&#x27;t cover it. Scored 100% on a 23-question evaluation, including the trick questions.</p>
     <p class="stack">Python · RAG · Embeddings · Evaluation</p>
   </div>
 </article>
@@ -325,7 +350,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="p-links"><a href="https://github.com/nilanbeigibeigi/finpilot" target="_blank" rel="noopener">Code ↗</a></div>
   </div>
   <div class="p-right">
-    <p>A small-business finance system with a profit dashboard, AI-written SQL on a read-only database, invoice checks and a cash-flow forecast. The invoice rules caught 5 of 5 planted errors with no false alarms.</p>
     <p class="stack">Python · Text-to-SQL · SQLite · Document AI</p>
   </div>
 </article>
@@ -337,7 +361,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="p-links"><a href="https://github.com/nilanbeigibeigi/job-tracker-mcp" target="_blank" rel="noopener">Code ↗</a></div>
   </div>
   <div class="p-right">
-    <p>A Python MCP server that gives Claude tools to add, update and follow up on job applications. I use it every day, and the data stays on my own computer.</p>
     <p class="stack">Python · MCP · Claude · pytest</p>
   </div>
 </article>
@@ -349,7 +372,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="p-links"><a href="https://nilanbeigibeigi.github.io/food" target="_blank" rel="noopener">Live demo ↗</a></div>
   </div>
   <div class="p-right">
-    <p>Customer ordering, POS, loyalty and role-based dashboards for cashiers, staff and managers, plus a bilingual AI chatbot. Presented to management at the grocery chain where I worked; the public demo uses a fictional brand.</p>
     <p class="stack">Next.js · PostgreSQL · Prisma · LLM API</p>
   </div>
 </article>
@@ -361,7 +383,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="p-links"><a href="https://apex-ccws.streamlit.app" target="_blank" rel="noopener">Live app ↗</a></div>
   </div>
   <div class="p-right">
-    <p>Built with a team of four for a real nonprofit client: AI intent-matching and voice search connect seniors and caregivers with community services. Delivered as a live app.</p>
     <p class="stack">Python · Streamlit · Llama 3.2 · Voice search</p>
   </div>
 </article>
@@ -373,7 +394,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="p-links"><a href="https://nilanbeigibeigi.github.io/little-wish-bakery/" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/nilanbeigibeigi/little-wish-bakery" target="_blank" rel="noopener">Code ↗</a></div>
   </div>
   <div class="p-right">
-    <p>An interactive cookie counter, ordering without an account, customer stamp cards and member points, plus an admin panel for orders, rewards and monthly revenue vs. expenses with CSV export. The public demo runs on sample data.</p>
     <p class="stack">HTML · CSS · JavaScript · GitHub Pages</p>
   </div>
 </article>
@@ -388,7 +408,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="p-links"><a href="https://nilanbeigibeigi.github.io/ai-adoption-dashboard/" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/nilanbeigibeigi/ai-adoption-dashboard" target="_blank" rel="noopener">Code ↗</a></div>
   </div>
   <div class="p-right">
-    <p>A Power BI report and live web dashboard on synthetic data for a fictional 320-person company. It found about 15,400 hours saved and a 6.1× return on seat cost, but 38% of paid seats unused, about $9,600 a month wasted. The data model is built as code (TMDL) with 13 DAX measures.</p>
     <p class="stack">Power BI · DAX · TMDL · Python · D3.js</p>
   </div>
 </article>
@@ -400,7 +419,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="p-links"><a href="https://github.com/nilanbeigibeigi/shiftmate" target="_blank" rel="noopener">Code ↗</a></div>
   </div>
   <div class="p-right">
-    <p>Searches store policies, checks stock, logs incidents and drafts purchase orders that a manager approves. On a 12-scenario test, tool-selection accuracy rose from 83% to 92% when I switched models.</p>
     <p class="stack">Python · Tool calling · RAG · Ollama</p>
   </div>
 </article>
@@ -412,7 +430,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="p-links"><a href="https://github.com/nilanbeigibeigi/policypilot" target="_blank" rel="noopener">Code ↗</a></div>
   </div>
   <div class="p-right">
-    <p>A local RAG assistant that cites the exact policy section and says “I don&#x27;t know” when the documents don&#x27;t cover it. Scored 100% on a 23-question evaluation, including the trick questions.</p>
     <p class="stack">Python · RAG · Embeddings · Evaluation</p>
   </div>
 </article>
@@ -424,7 +441,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="p-links"><a href="https://github.com/nilanbeigibeigi/finpilot" target="_blank" rel="noopener">Code ↗</a></div>
   </div>
   <div class="p-right">
-    <p>A small-business finance system with a profit dashboard, AI-written SQL on a read-only database, invoice checks and a cash-flow forecast. The invoice rules caught 5 of 5 planted errors with no false alarms.</p>
     <p class="stack">Python · Text-to-SQL · SQLite · Document AI</p>
   </div>
 </article>
@@ -436,7 +452,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="p-links"><a href="https://github.com/nilanbeigibeigi/job-tracker-mcp" target="_blank" rel="noopener">Code ↗</a></div>
   </div>
   <div class="p-right">
-    <p>A Python MCP server that gives Claude tools to add, update and follow up on job applications. I use it every day, and the data stays on my own computer.</p>
     <p class="stack">Python · MCP · Claude · pytest</p>
   </div>
 </article>
@@ -448,7 +463,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="p-links"><a href="https://nilanbeigibeigi.github.io/food" target="_blank" rel="noopener">Live demo ↗</a></div>
   </div>
   <div class="p-right">
-    <p>Customer ordering, POS, loyalty and role-based dashboards for cashiers, staff and managers, plus a bilingual AI chatbot. Presented to management at the grocery chain where I worked; the public demo uses a fictional brand.</p>
     <p class="stack">Next.js · PostgreSQL · Prisma · LLM API</p>
   </div>
 </article>
@@ -460,7 +474,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="p-links"><a href="https://apex-ccws.streamlit.app" target="_blank" rel="noopener">Live app ↗</a></div>
   </div>
   <div class="p-right">
-    <p>Built with a team of four for a real nonprofit client: AI intent-matching and voice search connect seniors and caregivers with community services. Delivered as a live app.</p>
     <p class="stack">Python · Streamlit · Llama 3.2 · Voice search</p>
   </div>
 </article>
@@ -472,7 +485,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="p-links"><a href="https://nilanbeigibeigi.github.io/little-wish-bakery/" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/nilanbeigibeigi/little-wish-bakery" target="_blank" rel="noopener">Code ↗</a></div>
   </div>
   <div class="p-right">
-    <p>An interactive cookie counter, ordering without an account, customer stamp cards and member points, plus an admin panel for orders, rewards and monthly revenue vs. expenses with CSV export. The public demo runs on sample data.</p>
     <p class="stack">HTML · CSS · JavaScript · GitHub Pages</p>
   </div>
 </article>
@@ -484,7 +496,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="p-links"><a href="https://github.com/nilanbeigibeigi/sitedesk" target="_blank" rel="noopener">Code ↗</a></div>
   </div>
   <div class="p-right">
-    <p>Tracks daily reports, worker safety certificates and overdue RFIs for small contractors. A rule-based safety check still runs if the AI is offline.</p>
     <p class="stack">FastAPI · HTMX · SQLite · Ollama</p>
   </div>
 </article>
@@ -496,7 +507,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="p-links"><a href="https://github.com/nilanbeigibeigi/leaddesk" target="_blank" rel="noopener">Code ↗</a></div>
   </div>
   <div class="p-right">
-    <p>Pipeline board, follow-up reminders and AI-drafted emails in English or Farsi. I use it for my own freelance clients.</p>
     <p class="stack">FastAPI · HTMX · SQLite · Ollama</p>
   </div>
 </article>
@@ -508,7 +518,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     
   </div>
   <div class="p-right">
-    <p>A reinforcement-learning agent that assigns incoming tickets to the best-fit support agent, with a real-time dashboard, built to improve SLA response times.</p>
     <p class="stack">Python · Reinforcement learning</p>
   </div>
 </article>
@@ -520,7 +529,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="p-links"><a href="https://nilanbeigibeigi.github.io/athena-agent/" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/nilanbeigibeigi/athena-agent" target="_blank" rel="noopener">Code ↗</a></div>
   </div>
   <div class="p-right">
-    <p>Answers plain-English questions about sales with a written summary and a chart. Works offline with rules, or with an LLM for open-ended questions.</p>
     <p class="stack">JavaScript · LLM (Groq) · Charts</p>
   </div>
 </article>
@@ -532,7 +540,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     
   </div>
   <div class="p-right">
-    <p>A logistic-regression model that trains in the browser and returns an approval probability, risk score and top factors, with precision, recall and a confusion matrix.</p>
     <p class="stack">Logistic regression · Risk scoring</p>
   </div>
 </article>
@@ -544,7 +551,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     
   </div>
   <div class="p-right">
-    <p>Learns trend and seasonality from monthly revenue and forecasts ahead with a confidence band, reporting R² and MAPE.</p>
     <p class="stack">Regression · Seasonality · Charts</p>
   </div>
 </article>
@@ -556,7 +562,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     
   </div>
   <div class="p-right">
-    <p>Compared regression models on YVR demand data. Random Forest performed best, with R² = 0.58.</p>
     <p class="stack">Python · pandas · scikit-learn</p>
   </div>
 </article>
@@ -568,7 +573,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     
   </div>
   <div class="p-right">
-    <p>A housing platform with structured search, listings and role-based access, built by a team of four. Query optimization improved search efficiency and UX by 30%.</p>
     <p class="stack">ASP.NET Core · Azure SQL · App Service</p>
   </div>
 </article>
@@ -580,7 +584,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="p-links"><a href="https://nilanbeigibeigi.github.io/secureguard/" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/nilanbeigibeigi/secureguard" target="_blank" rel="noopener">Code ↗</a></div>
   </div>
   <div class="p-right">
-    <p>A threat dashboard, a phishing checker that scores messages against 20+ scam signals, and a password lab with crack-time estimates.</p>
     <p class="stack">JavaScript · Client-side security</p>
   </div>
 </article>
@@ -592,7 +595,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="p-links"><a href="https://luna-nail-studio-phi.vercel.app/" target="_blank" rel="noopener">Live ↗</a></div>
   </div>
   <div class="p-right">
-    <p>Animated hero, services, gallery, reviews and a booking modal, built with a fictional brand.</p>
     <p class="stack">Next.js · React · Framer Motion · Tailwind CSS</p>
   </div>
 </article>
@@ -604,7 +606,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="p-links"><a href="https://nilanbeigibeigi.github.io/NINA-Hair-salon-full-web-design-/" target="_blank" rel="noopener">Live ↗</a></div>
   </div>
   <div class="p-right">
-    <p>Service picker, live date and time selection, client details and reminder scheduling.</p>
     <p class="stack">Front-end · Booking flow</p>
   </div>
 </article>
@@ -616,7 +617,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="p-links"><a href="https://nilanbeigibeigi.github.io/redline-motors/" target="_blank" rel="noopener">Live ↗</a></div>
   </div>
   <div class="p-right">
-    <p>Filterable inventory, vehicle pages, service booking, an accessories store with a cart, and financing flows.</p>
     <p class="stack">Front-end · Cart · Filters</p>
   </div>
 </article>
@@ -628,7 +628,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="p-links"><a href="https://nilanbeigibeigi.github.io/crescendo/" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/nilanbeigibeigi/crescendo" target="_blank" rel="noopener">Code ↗</a></div>
   </div>
   <div class="p-right">
-    <p>Streaming previews, an in-browser AI track generator, class booking, events and an instrument shop.</p>
     <p class="stack">Web Audio · E-commerce</p>
   </div>
 </article>
@@ -653,8 +652,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <ul>
             <li>Build the arcade's <b>finance reports in Excel</b>, tracking sales and day-to-day money in and out.</li>
             <li>Update and maintain the arcade's <b>website</b>, keeping events, prices and party packages current.</li>
-            <li>Run <b>social media</b>: shoot and edit <b>photos and videos</b>, and design posts and in-store promotional materials.</li>
-            <li>Handle <b>sales and payments</b> at the counter.</li>
           </ul>
         </div>
       </article>
@@ -666,7 +663,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <ul>
             <li>Run my own <b>AI, automation and web</b> consultancy for small businesses and companies, in English and Persian.</li>
             <li>Built <b>10+ working sample systems</b> to show clients real options: CRM, invoicing, inventory, an analytics agent and a private CSV analyzer.</li>
-            <li>Business registered in BC since 2023; live at <a href="https://nylandigital.com" target="_blank" rel="noopener"><b>nylandigital.com</b></a>.</li>
           </ul>
         </div>
       </article>
@@ -678,7 +674,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <ul>
             <li>Turned scattered <b>billing and customer data</b> into clean management reports by writing <b>SQL</b> queries and <b>Python</b> scripts.</li>
             <li>Kept <b>invoicing and cost tracking</b> accurate by reconciling billing figures in <b>Excel</b> and validating each record.</li>
-            <li>Delivered <b>on-demand reports</b> for the team by translating their requests into SQL queries and Excel outputs.</li>
           </ul>
         </div>
       </article>
@@ -690,7 +685,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <ul>
             <li>Built a <b>digital ordering and loyalty platform</b> to replace manual tracking (see Projects).</li>
             <li>Supported ownership's purchasing and staffing decisions by producing regular <b>sales and inventory reports</b>.</li>
-            <li>Kept a high-volume store running smoothly by supervising <b>scheduling, inventory, and customer service</b>.</li>
           </ul>
         </div>
       </article>
@@ -714,15 +708,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="wrap">
     <div class="sec-head rv">
       <div><h2>My <span class="serif">toolkit</span></h2></div>
-      <p class="sec-sub">Data first, with <b>AI</b> on top, plus the business, finance and people skills that make the tech useful.</p>
+      <p class="sec-sub">Data first, with <b>AI</b> on top.</p>
     </div>
     <div class="skill-grid">
-      <div class="skill rv"><h3>Data &amp; Analytics</h3><p>From messy rows to decision-ready visuals.</p><div class="chips"><span class="chip">SQL</span><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">TMDL</span><span class="chip">Excel (Advanced)</span><span class="chip">Data modeling</span><span class="chip">Data cleaning</span><span class="chip">KPI reporting</span><span class="chip">Dashboard design</span><span class="chip">MS Access</span></div></div>
-      <div class="skill rv"><h3>AI &amp; Machine Learning</h3><p>Applied AI in real workflows. <b>My specialization.</b></p><div class="chips"><span class="chip ai">AI agents &amp; tool calling</span><span class="chip ai">RAG</span><span class="chip ai">Text-to-SQL</span><span class="chip ai">LLM evaluation</span><span class="chip ai">MCP servers</span><span class="chip ai">LLM APIs</span><span class="chip ai">Machine learning</span><span class="chip ai">Prompt engineering</span><span class="chip">scikit-learn</span><span class="chip">Reinforcement learning</span><span class="chip">Adaptive systems</span><span class="chip">Document AI</span><span class="chip">Chatbots (EN/FA)</span></div></div>
-      <div class="skill rv"><h3>Programming</h3><p>Front-end, back-end, and scripting.</p><div class="chips"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">SQL</span><span class="chip">C#</span><span class="chip">JavaScript</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">DAX</span></div></div>
-      <div class="skill rv"><h3>Development &amp; Cloud</h3><p>Shipping full apps end to end.</p><div class="chips"><span class="chip">Next.js</span><span class="chip">ASP.NET Core</span><span class="chip">Entity Framework</span><span class="chip">FastAPI</span><span class="chip">HTMX</span><span class="chip">Streamlit</span><span class="chip">Prisma</span><span class="chip">PostgreSQL (Supabase)</span><span class="chip">Azure</span><span class="chip">Git / GitHub</span><span class="chip">n8n</span></div></div>
-      <div class="skill rv"><h3>Business &amp; Finance</h3><p>The context around the tech.</p><div class="chips"><span class="chip">Requirements gathering</span><span class="chip">Process mapping</span><span class="chip">Workflow optimization</span><span class="chip">Stakeholder communication</span><span class="chip">Sales reporting</span><span class="chip">Billing &amp; invoicing</span><span class="chip">Cost tracking</span><span class="chip">Financial reconciliation</span><span class="chip">Cash-flow forecasting</span><span class="chip">Invoice auditing</span><span class="chip">Profitability analysis</span><span class="chip">Decision support systems</span></div></div>
-      <div class="skill rv"><h3>Customer &amp; Operations</h3><p>3.5 years leading a busy retail floor.</p><div class="chips"><span class="chip">Customer service &amp; support</span><span class="chip">Team leadership</span><span class="chip">Scheduling</span><span class="chip">Inventory management</span><span class="chip">POS systems</span><span class="chip">Microsoft 365</span><span class="chip">Canva</span></div></div>
+      <div class="skill rv"><h3>Data &amp; Analytics</h3><div class="chips"><span class="chip">SQL</span><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">TMDL</span><span class="chip">Excel (Advanced)</span><span class="chip">Data modeling</span><span class="chip">Data cleaning</span><span class="chip">KPI reporting</span><span class="chip">Dashboard design</span><span class="chip">MS Access</span></div></div>
+      <div class="skill rv"><h3>AI &amp; Machine Learning</h3><div class="chips"><span class="chip ai">AI agents &amp; tool calling</span><span class="chip ai">RAG</span><span class="chip ai">Text-to-SQL</span><span class="chip ai">LLM evaluation</span><span class="chip ai">MCP servers</span><span class="chip ai">LLM APIs</span><span class="chip ai">Machine learning</span><span class="chip ai">Prompt engineering</span><span class="chip">scikit-learn</span><span class="chip">Reinforcement learning</span><span class="chip">Adaptive systems</span><span class="chip">Document AI</span><span class="chip">Chatbots (EN/FA)</span></div></div>
+      <div class="skill rv"><h3>Programming</h3><div class="chips"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">SQL</span><span class="chip">C#</span><span class="chip">JavaScript</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">DAX</span></div></div>
+      <div class="skill rv"><h3>Development &amp; Cloud</h3><div class="chips"><span class="chip">Next.js</span><span class="chip">ASP.NET Core</span><span class="chip">Entity Framework</span><span class="chip">FastAPI</span><span class="chip">HTMX</span><span class="chip">Streamlit</span><span class="chip">Prisma</span><span class="chip">PostgreSQL (Supabase)</span><span class="chip">Azure</span><span class="chip">Git / GitHub</span><span class="chip">n8n</span></div></div>
+      <div class="skill rv"><h3>Business &amp; Finance</h3><div class="chips"><span class="chip">Requirements gathering</span><span class="chip">Process mapping</span><span class="chip">Workflow optimization</span><span class="chip">Stakeholder communication</span><span class="chip">Sales reporting</span><span class="chip">Billing &amp; invoicing</span><span class="chip">Cost tracking</span><span class="chip">Financial reconciliation</span><span class="chip">Cash-flow forecasting</span><span class="chip">Invoice auditing</span><span class="chip">Profitability analysis</span><span class="chip">Decision support systems</span></div></div>
+      <div class="skill rv"><h3>Customer &amp; Operations</h3><div class="chips"><span class="chip">Customer service &amp; support</span><span class="chip">Team leadership</span><span class="chip">Scheduling</span><span class="chip">Inventory management</span><span class="chip">POS systems</span><span class="chip">Microsoft 365</span><span class="chip">Canva</span></div></div>
     </div>
   </div>
 </section>
@@ -732,50 +726,39 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="wrap">
     <div class="sec-head rv">
       <div><h2>What I can build <span class="serif">for you</span></h2></div>
-      <p class="sec-sub">For Vancouver small businesses and teams: practical tech that saves time, from a first website to AI and data tools. English and Persian (Farsi) spoken.</p>
+      <p class="sec-sub">Practical tech for small businesses. English and Persian.</p>
     </div>
     <div class="svc-grid">
       <article class="svc rv">
         
         <h3>Websites &amp; web apps</h3>
-        <p>Fast, mobile-first sites and full web apps with logins, dashboards, and a real database behind them.</p>
         <ul><li>Business &amp; booking websites</li><li>Online ordering &amp; loyalty</li><li>Google Business Profile setup</li></ul>
-        <div class="tools">Next.js · ASP.NET Core · SQL · Azure</div>
       </article>
       <article class="svc rv">
         
         <h3>AI chatbots &amp; tools</h3>
-        <p>AI wired into how you already work — customer chatbots, smart search, and data Q&amp;A.</p>
         <ul><li>Website &amp; support chatbots</li><li>Plain-language search</li><li>“Ask your data” assistants</li></ul>
-        <div class="tools">LLM APIs · Python · Prompt engineering</div>
       </article>
       <article class="svc rv">
         
         <h3>Dashboards &amp; reporting</h3>
-        <p>Turn messy spreadsheets into clean data and dashboards that show the numbers a decision depends on.</p>
         <ul><li>Power BI &amp; Excel dashboards</li><li>Sales, inventory &amp; KPI reports</li><li>Data cleaning &amp; modeling</li></ul>
-        <div class="tools">Power BI · DAX · Excel · SQL · Access</div>
       </article>
       <article class="svc rv">
         
         <h3>Workflow automation</h3>
-        <p>Repetitive tasks set up to run on their own — orders, reports, emails, and data syncing between apps.</p>
         <ul><li>Automated reports &amp; alerts</li><li>App-to-app integrations</li><li>Form &amp; order workflows</li></ul>
-        <div class="tools">n8n · APIs · Python</div>
       </article>
       <article class="svc rv">
         
         <h3>Business &amp; tech consulting</h3>
-        <p>Look at how the work actually happens, then map where data, AI, and automation fit — practical, not hype.</p>
         <ul><li>Workflow &amp; process mapping</li><li>Requirements gathering</li><li>Tool selection</li></ul>
-        <div class="tools">Process mapping · Stakeholder workshops</div>
       </article>
       <article class="svc rv">
         
         <h3>Social content &amp; support</h3>
-        <p>Social media content with Canva and AI tools, plus everyday IT and system support for small teams.</p>
         <ul><li>Social media content</li><li>Engagement tracking</li><li>Setup, troubleshooting &amp; docs</li></ul>
-        <div class="tools">Canva · Microsoft 365 · Copilot</div>
+        <a class="yt" href="https://www.youtube.com/channel/UCpnd_tFavC9g5Arv5Hu69kw" target="_blank" rel="noopener">▶ My YouTube channel ↗</a>
       </article>
     </div>
 
@@ -806,41 +789,35 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         </div>
         <span class="chip">AI Specialization</span>
       </div>
-      <p class="edu-desc">A program that pairs <b>software, data, and AI</b> with the <b>business side</b> — finance, accounting, marketing, operations, management, and law — so I can build technology and understand why it matters commercially.</p>
     </div>
-    <h3 class="sub-h rv">Coursework</h3>
+    <details class="courses"><summary>See my coursework</summary>
     <div class="course-grid">
         <div class="cgc rv">
           <h4>AI &amp; Applied AI</h4>
           <ul><li><code>BSYS 3001</code>Artificial Intelligence Management 1</li><li><code>BSYS 4001</code>Artificial Intelligence Management 2</li><li><code>BSYS 4005</code>Applied AI Management Topics</li><li><code>BSYS 4905</code>Directed Studies (AI capstone)</li></ul>
-          <p class="gained"><b>Skills gained:</b> AI strategy, machine learning, LLM tools, real client capstone</p>
         </div>
         <div class="cgc rv">
           <h4>Programming &amp; Systems</h4>
           <ul><li><code>BSYS 2065</code>Business Systems Programming</li><li><code>BSYS 1000</code>Business Information Systems</li><li><code>BSYS 3355</code>Management Information Systems</li><li><code>BSYS 3000</code>Cloud Business Development 1</li><li><code>BSYS 4000</code>Cloud Business Development 2</li></ul>
-          <p class="gained"><b>Skills gained:</b> Programming, databases, cloud apps on Azure, systems analysis</p>
         </div>
         <div class="cgc rv">
           <h4>Data &amp; Analytics</h4>
           <ul><li><code>BSYS 2000</code>Applied Data Analytics in Excel</li><li><code>BSYS 3205</code>Business Intelligence 1</li><li><code>OPMT 3301</code>Quantitative Methods for Business</li><li><code>OPMT 1130</code>Business Statistics</li></ul>
-          <p class="gained"><b>Skills gained:</b> Excel analytics, BI dashboards, statistics, data-driven decisions</p>
         </div>
         <div class="cgc rv">
           <h4>Finance &amp; Accounting</h4>
           <ul><li><code>FMGT 4530</code>Enterprise Finance</li><li><code>FMGT 3221</code>Management Accounting Administration</li><li><code>FMGT 2152</code>Accounting for Management</li><li><code>ECON 2100</code>Microeconomics</li></ul>
-          <p class="gained"><b>Skills gained:</b> Financial analysis, budgeting, cost &amp; management accounting</p>
         </div>
         <div class="cgc rv">
           <h4>Marketing &amp; Business</h4>
           <ul><li><code>MKTG 1102</code>Essentials of Marketing</li><li><code>BUSA 4850</code>Consulting Skills &amp; Problem Solving</li><li><code>BUSA 4800</code>Management Policy</li><li><code>BUSA 2150</code>Organizational Development</li></ul>
-          <p class="gained"><b>Skills gained:</b> Consulting, business strategy, marketing, how organizations work</p>
         </div>
         <div class="cgc rv">
           <h4>Project, Communication &amp; Law</h4>
           <ul><li><code>OPMT 4170</code>Applied Project Management</li><li><code>OPMT 1174</code>Project Management</li><li><code>COMM 1100 / 2200</code>Business Communication 1 &amp; 2</li><li><code>BLAW 3600</code>Computers and the Law</li></ul>
-          <p class="gained"><b>Skills gained:</b> Planning &amp; delivering projects, professional writing, tech law &amp; privacy</p>
         </div>
     </div>
+    </details>
     <h3 class="sub-h rv">Certifications &amp; foundation</h3>
     <div class="cert-grid">
       <div class="cert rv"><div><b>Microsoft 365 Copilot Prompting Essentials</b><span>Microsoft · 2026</span></div></div>
@@ -859,25 +836,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div>
         <p class="big">I notice what's slow and fix it, quietly.</p>
         <p>I grew up in Tehran and moved to Vancouver about five years ago, rebuilding everything from zero: language, friends and the way I work. I approach systems the same way: <b>look at how the work actually happens, then redesign it.</b></p>
-        <p>I focus on <b>data and AI</b>: dashboards that change a decision and tools that save real hours. Sport taught me discipline, music taught me patience, and art keeps me creative.</p>
         <h3 class="ab-h">What I want to study next</h3>
         <div class="beyond">
-          <div class="bx"><b>Cybersecurity</b><span>Keeping the systems I build safe</span></div>
-          <div class="bx"><b>Cognitive systems</b><span>Where neuroscience meets AI</span></div>
+          <div class="bx"><b>Cybersecurity</b></div>
+          <div class="bx"><b>Cognitive systems</b></div>
         </div>
       </div>
       <div>
         <h3 class="ab-h">Digital marketing</h3>
         <div class="beyond">
-          <div class="bx"><b>YouTube automation</b><span>An n8n system that turns a prompt into a finished video and posts it to social media · <a href="https://www.youtube.com/channel/UCpnd_tFavC9g5Arv5Hu69kw" target="_blank" rel="noopener">See the channel ↗</a></span></div>
-          <div class="bx"><b>Short films</b><span>Writing, shooting and editing</span></div>
+          <a class="bx" href="https://www.youtube.com/channel/UCpnd_tFavC9g5Arv5Hu69kw" target="_blank" rel="noopener"><b>YouTube channel ↗</b></a>
+          <div class="bx"><b>Short films</b></div>
         </div>
         <h3 class="ab-h">Music, art and sport</h3>
         <div class="beyond">
-          <div class="bx"><b>Piano and guitar</b><span>About 13 years, including public concerts</span></div>
-          <div class="bx"><b>Painting</b><span>Group exhibitions in Tehran</span></div>
-          <div class="bx"><b>Running and archery</b><span>Focus under pressure</span></div>
-          <div class="bx"><b>Python games</b><span>Where I started coding</span></div>
+          <div class="bx"><b>Piano and guitar</b></div>
+          <div class="bx"><b>Painting</b></div>
+          <div class="bx"><b>Running and archery</b></div>
+          <div class="bx"><b>Python games</b></div>
         </div>
       </div>
     </div>
@@ -890,7 +866,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="contact-card rv">
       
       <h2>Have a project or a role <span class="serif grad">in mind?</span></h2>
-      <p class="sec-sub">Open to junior data, AI and business analyst roles in Vancouver or remote, and freelance projects. Email is the fastest way to reach me; I usually reply within a day.</p>
+      <p class="sec-sub">Open to data, AI and business analyst roles, and freelance work. I usually reply within a day.</p>
       <div class="roles">
         <span class="chip">Data Analyst</span><span class="chip">AI Analyst</span><span class="chip">Business Analyst</span><span class="chip">BI / Reporting Analyst</span><span class="chip">Freelance AI &amp; web</span>
       </div>
@@ -910,7 +886,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <footer>
   <div class="wrap">
     <span>© <span id="yr">2026</span> Nilan Beigi · Vancouver, BC</span>
-    <span><a href="#home">Home</a> · <a href="https://www.youtube.com/channel/UCpnd_tFavC9g5Arv5Hu69kw" target="_blank" rel="noopener">YouTube ↗</a> · <a href="Nilan_Beigi_Resume_Data_Analyst.pdf" target="_blank" rel="noopener">Résumé ↗</a></span>
+    <span><a href="#home">Home</a> · <a href="Nilan_Beigi_Resume_Data_Analyst.pdf" target="_blank" rel="noopener">Résumé ↗</a></span>
   </div>
 </footer>
 
