@@ -26,7 +26,7 @@
   --line:#33312d; --accent:#7cc2b9; --accent-soft:#22302e; --warm:#e0895f;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
+html{scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:var(--accent);text-decoration:none}
@@ -192,6 +192,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .hero{padding:44px 0 40px}
 }
 @media print{.nav,.mobile-menu,.filters{display:none}.js .rv{opacity:1;transform:none}}
+
+/* one section per page */
+.js .page{display:none}
+.js .page.show{display:block}
+.js .sec.page{border-top:0;padding-top:56px;min-height:calc(100vh - 64px)}
+.js .hero.page.show{min-height:calc(100vh - 64px);display:flex;align-items:center}
+.js .hero.page > .wrap{width:100%}
+.pager{display:flex;justify-content:space-between;gap:16px;margin-top:56px;padding-top:20px;border-top:1px solid var(--line)}
+.pager a{display:flex;flex-direction:column;color:var(--ink)}
+.pager a:hover{text-decoration:none}
+.pager a.next{margin-left:auto;text-align:right}
+.pager small{color:var(--faint);font-size:13px}
+.pager b{font-family:var(--serif);font-weight:500;font-size:20px}
+.pager a:hover b{color:var(--accent)}
+@media print{.js .page{display:block}.pager{display:none}}
 </style>
 </head>
 <body>
@@ -209,19 +224,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <a href="#contact">Contact</a>
     </nav>
     <div class="nav-actions">
-      <a class="btn sm" href="Nilan_Beigi_Resume_2026.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+      <a class="btn sm" href="Nilan_Beigi_Resume_Data_Analyst.pdf" target="_blank" rel="noopener">Résumé ↗</a>
       <button class="icon-btn" id="themeBtn" aria-label="Toggle light/dark theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
       <button class="icon-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
 </header>
 <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
-  <a href="#work">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#services">Services</a><a href="#education">Education</a><a href="#about">About</a><a href="#contact">Contact</a><a href="Nilan_Beigi_Resume_2026.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+  <a href="#work">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#services">Services</a><a href="#education">Education</a><a href="#about">About</a><a href="#contact">Contact</a><a href="Nilan_Beigi_Resume_Data_Analyst.pdf" target="_blank" rel="noopener">Résumé ↗</a>
 </nav>
 
 <main>
 <!-- HERO -->
-<section class="hero" id="home">
+<section class="hero page" id="home" data-title="Home">
   <div class="wrap">
     <div class="hero-grid">
       <div>
@@ -231,7 +246,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <span class="status">Open to data, AI and business analyst roles · Vancouver or remote</span>
         <div class="cta-row">
           <a class="btn primary" href="#work">See my projects</a>
-          <a class="btn" href="Nilan_Beigi_Resume_2026.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+          <a class="btn" href="Nilan_Beigi_Resume_Data_Analyst.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
           <a class="btn" href="#contact">Contact</a>
         </div>
       </div>
@@ -246,7 +261,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </section>
 
 <!-- 02 WORK -->
-<section class="sec" id="work" data-title="Projects">
+<section class="sec page" id="work" data-title="Projects">
   <div class="wrap">
     <div class="sec-head rv">
       <div><h2>Projects &amp; <span class="serif">case studies</span></h2></div>
@@ -599,11 +614,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </section>
 
 <!-- 03 EXPERIENCE -->
-<section class="sec" id="experience" data-title="Experience">
+<section class="sec page" id="experience" data-title="Experience">
   <div class="wrap">
     <div class="sec-head rv">
       <div><h2>Where I've <span class="serif">worked</span></h2></div>
-      <a class="btn" href="Nilan_Beigi_Resume_2026.pdf" target="_blank" rel="noopener">Full résumé (PDF) ↗</a>
+      <a class="btn" href="Nilan_Beigi_Resume_Data_Analyst.pdf" target="_blank" rel="noopener">Full résumé (PDF) ↗</a>
     </div>
     <div class="timeline">
       <article class="job rv">
@@ -671,14 +686,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </section>
 
 <!-- 04 SKILLS -->
-<section class="sec" id="skills" data-title="Skills">
+<section class="sec page" id="skills" data-title="Skills">
   <div class="wrap">
     <div class="sec-head rv">
       <div><h2>My <span class="serif">toolkit</span></h2></div>
       <p class="sec-sub">Data first, with <b>AI</b> on top, plus the business, finance and people skills that make the tech useful.</p>
     </div>
     <div class="skill-grid">
-      <div class="skill rv"><h3>Data &amp; Analytics</h3><p>From messy rows to decision-ready visuals.</p><div class="chips"><span class="chip">SQL</span><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Excel (Advanced)</span><span class="chip">Data modeling</span><span class="chip">Data cleaning</span><span class="chip">KPI reporting</span><span class="chip">Dashboard design</span><span class="chip">MS Access</span></div></div>
+      <div class="skill rv"><h3>Data &amp; Analytics</h3><p>From messy rows to decision-ready visuals.</p><div class="chips"><span class="chip">SQL</span><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">TMDL</span><span class="chip">Excel (Advanced)</span><span class="chip">Data modeling</span><span class="chip">Data cleaning</span><span class="chip">KPI reporting</span><span class="chip">Dashboard design</span><span class="chip">MS Access</span></div></div>
       <div class="skill rv"><h3>AI &amp; Machine Learning</h3><p>Applied AI in real workflows. <b>My specialization.</b></p><div class="chips"><span class="chip ai">AI agents &amp; tool calling</span><span class="chip ai">RAG</span><span class="chip ai">Text-to-SQL</span><span class="chip ai">LLM evaluation</span><span class="chip ai">MCP servers</span><span class="chip ai">LLM APIs</span><span class="chip ai">Machine learning</span><span class="chip ai">Prompt engineering</span><span class="chip">scikit-learn</span><span class="chip">Reinforcement learning</span><span class="chip">Adaptive systems</span><span class="chip">Document AI</span><span class="chip">Chatbots (EN/FA)</span></div></div>
       <div class="skill rv"><h3>Programming</h3><p>Front-end, back-end, and scripting.</p><div class="chips"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">SQL</span><span class="chip">C#</span><span class="chip">JavaScript</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">DAX</span></div></div>
       <div class="skill rv"><h3>Development &amp; Cloud</h3><p>Shipping full apps end to end.</p><div class="chips"><span class="chip">Next.js</span><span class="chip">ASP.NET Core</span><span class="chip">Entity Framework</span><span class="chip">FastAPI</span><span class="chip">HTMX</span><span class="chip">Streamlit</span><span class="chip">Prisma</span><span class="chip">PostgreSQL (Supabase)</span><span class="chip">Azure</span><span class="chip">Git / GitHub</span><span class="chip">n8n</span></div></div>
@@ -689,7 +704,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </section>
 
 <!-- 01 SERVICES -->
-<section class="sec" id="services" data-title="Services">
+<section class="sec page" id="services" data-title="Services">
   <div class="wrap">
     <div class="sec-head rv">
       <div><h2>What I can build <span class="serif">for you</span></h2></div>
@@ -754,7 +769,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </section>
 
 <!-- 05 EDUCATION -->
-<section class="sec" id="education" data-title="Education">
+<section class="sec page" id="education" data-title="Education">
   <div class="wrap">
     <div class="sec-head rv">
       <div><h2>Education &amp; <span class="serif">certifications</span></h2></div>
@@ -813,7 +828,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </section>
 
 <!-- 06 ABOUT -->
-<section class="sec" id="about" data-title="About">
+<section class="sec page" id="about" data-title="About">
   <div class="wrap">
     <div class="sec-head rv"><div><h2>The person <span class="serif">behind the work</span></h2></div></div>
     <div class="about">
@@ -846,20 +861,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </section>
 
 <!-- 07 CONTACT -->
-<section class="sec" id="contact" data-title="Contact">
+<section class="sec page" id="contact" data-title="Contact">
   <div class="wrap">
     <div class="contact-card rv">
       
       <h2>Have a project or a role <span class="serif grad">in mind?</span></h2>
-      <p class="sec-sub">Open to junior AI, data and business analyst roles in Vancouver or remote, and freelance projects. Email is the fastest way to reach me; I usually reply within a day.</p>
+      <p class="sec-sub">Open to junior data, AI and business analyst roles in Vancouver or remote, and freelance projects. Email is the fastest way to reach me; I usually reply within a day.</p>
       <div class="roles">
-        <span class="chip">AI Analyst</span><span class="chip">Data Analyst</span><span class="chip">Business Analyst</span><span class="chip">BI / Reporting Analyst</span><span class="chip">Freelance AI &amp; web</span>
+        <span class="chip">Data Analyst</span><span class="chip">AI Analyst</span><span class="chip">Business Analyst</span><span class="chip">BI / Reporting Analyst</span><span class="chip">Freelance AI &amp; web</span>
       </div>
       <div class="cta-row">
         <a class="btn primary" href="mailto:nilan.beigi.beigi@gmail.com">nilan.beigi.beigi@gmail.com</a>
         <a class="btn" href="https://linkedin.com/in/nilan-beigi" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a class="btn" href="https://github.com/nilanbeigibeigi" target="_blank" rel="noopener">GitHub ↗</a>
-        <a class="btn" href="Nilan_Beigi_Resume_2026.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+        <a class="btn" href="Nilan_Beigi_Resume_Data_Analyst.pdf" target="_blank" rel="noopener">Résumé ↗</a>
       </div>
       <div class="contact-meta"><span>Burnaby / Vancouver, BC</span><span>On-site, hybrid or remote</span><span>Full-time or part-time</span><span>References on request</span></div>
     </div>
@@ -870,7 +885,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <footer>
   <div class="wrap">
     <span>© <span id="yr">2026</span> Nilan Beigi · Vancouver, BC</span>
-    <span><a href="#home">Home</a> · <a href="Nilan_Beigi_Resume_2026.pdf" target="_blank" rel="noopener">Résumé ↗</a></span>
+    <span><a href="#home">Home</a> · <a href="Nilan_Beigi_Resume_Data_Analyst.pdf" target="_blank" rel="noopener">Résumé ↗</a></span>
   </div>
 </footer>
 
@@ -911,6 +926,30 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
     els.forEach(function(el){io.observe(el)});
   } else { els.forEach(function(el){el.classList.add('in')}); }
+  // one section per page
+  var pages=[].slice.call(document.querySelectorAll('.page'));
+  var navLinks=document.querySelectorAll('nav.links a, #mobileMenu a');
+  pages.forEach(function(p,i){
+    if(p.id==='home')return;
+    var w=p.querySelector('.wrap'); if(!w)return;
+    var prev=pages[i-1], next=pages[i+1];
+    var d=document.createElement('nav'); d.className='pager'; d.setAttribute('aria-label','Page navigation');
+    d.innerHTML=(prev?'<a class="prev" href="#'+prev.id+'"><small>← Previous</small><b>'+prev.dataset.title+'</b></a>':'')+
+      (next?'<a class="next" href="#'+next.id+'"><small>Next →</small><b>'+next.dataset.title+'</b></a>':'<a class="next" href="#home"><small>Back to</small><b>Home</b></a>');
+    w.appendChild(d);
+  });
+  function show(){
+    var id=(location.hash||'#home').slice(1);
+    var target=document.getElementById(id);
+    if(!target||!target.classList.contains('page')){target=document.getElementById('home');id='home'}
+    pages.forEach(function(p){p.classList.toggle('show',p===target)});
+    navLinks.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+id)});
+    document.title=(id==='home'?'Nilan Beigi — Data & AI Analyst · Vancouver':target.dataset.title+' — Nilan Beigi');
+    window.scrollTo(0,0);
+    target.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')});
+  }
+  window.addEventListener('hashchange',show);
+  show();
   document.getElementById('yr').textContent=new Date().getFullYear();
 })();
 </script>
