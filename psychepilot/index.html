@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PsychePilot · Ethical Psychology Marketing Agent</title>
+<style>
+  :root { --bg:#0f1117; --card:#181b24; --line:#2a2f3c; --text:#e7e9ee; --mute:#9aa1b2; --acc:#7c9cff; --ok:#3ecf8e; --warn:#f5a524; --bad:#f2555a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Inter, system-ui, sans-serif; background:var(--bg); color:var(--text); }
+  header { padding:24px 32px; border-bottom:1px solid var(--line); }
+  header h1 { margin:0; font-size:22px; } header p { margin:4px 0 0; color:var(--mute); }
+  main { display:grid; grid-template-columns: 380px 1fr; gap:24px; padding:24px 32px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:16px; }
+  label { display:block; font-size:12px; color:var(--mute); margin:10px 0 4px; }
+  input, select, textarea { width:100%; background:#11141b; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:9px; font:inherit; }
+  textarea { min-height:60px; resize:vertical; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; } .chips label { display:flex; gap:4px; align-items:center; margin:0; color:var(--text); font-size:13px; }
+  .chips input { width:auto; }
+  button { margin-top:16px; width:100%; padding:12px; border:0; border-radius:8px; background:var(--acc); color:#0b0d12; font-weight:700; cursor:pointer; }
+  h2 { font-size:15px; margin:0 0 10px; } h3 { font-size:13px; margin:12px 0 6px; color:var(--acc); text-transform:uppercase; letter-spacing:.05em; }
+  .pill { display:inline-block; padding:3px 8px; border-radius:999px; background:#232838; font-size:12px; margin:2px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; } @media (max-width:700px){ .grid2{grid-template-columns:1fr;} }
+  .variant { background:#11141b; border:1px solid var(--line); border-radius:10px; padding:12px; white-space:pre-wrap; font-size:14px; }
+  .variant b { color:var(--mute); font-weight:600; font-size:12px; }
+  .score { font-weight:700; } .ok{color:var(--ok)} .warn{color:var(--warn)} .bad{color:var(--bad)}
+  table { width:100%; border-collapse:collapse; font-size:13px; } td, th { padding:6px; border-bottom:1px solid var(--line); text-align:left; }
+  .mute { color:var(--mute); font-size:13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🧠 PsychePilot</h1>
+  <p>Ethical, psychology-driven marketing &amp; sales AI agent for any company and industry.</p>
+  <p class="mute">Built by <b>Nilan Beigi</b> · Python · FastAPI · AWS Lambda · Docker · multi-LLM ·
+  <a href="PsychePilot-source.zip" style="color:var(--acc)">Download source code</a></p>
+  <p class="mute" id="boot">⏳ Loading the Python agent in your browser (WebAssembly)…</p>
+</header>
+<section style="padding:0 32px">
+  <div class="card mute">This live demo runs the real Python agent in your browser with Pyodide (rule-based mode, no data leaves your device).
+  The full version connects Claude, OpenAI or a local Ollama model and deploys to AWS Lambda, Azure or Google Cloud with Docker.
+  All sample companies are fictional.</div>
+</section>
+<main>
+  <section>
+    <div class="card">
+      <label>Load a sample brief (fictional companies)</label>
+      <select id="sample"></select>
+      <label>Company</label><input id="company" />
+      <label>Industry</label><select id="industry"></select>
+      <label>Product / service</label><input id="product" />
+      <label>Audience</label><input id="audience" />
+      <label>Goal</label>
+      <select id="goal"><option>awareness</option><option>leads</option><option selected>conversion</option><option>retention</option><option>upsell</option></select>
+      <label>Channels</label>
+      <div class="chips" id="channels">
+        <label><input type="checkbox" value="email" checked>Email</label>
+        <label><input type="checkbox" value="ad" checked>Ad</label>
+        <label><input type="checkbox" value="landing" checked>Landing</label>
+        <label><input type="checkbox" value="social">Social</label>
+        <label><input type="checkbox" value="sales_call">Sales call</label>
+      </div>
+      <label>Price (optional)</label><input id="price" type="number" step="0.01" />
+      <label>Customer pain point</label><input id="pain_point" />
+      <label>Offer</label><input id="offer" />
+      <label>True facts (one per line: reviews, numbers, credentials)</label><textarea id="facts"></textarea>
+      <label>Real deadline or limit (leave empty if none)</label><input id="real_constraint" />
+      <label>Tone</label><input id="tone" value="friendly" />
+      <button id="run">Generate campaign</button>
+    </div>
+    <div class="card">
+      <h2>Ethics checker</h2>
+      <label>Paste any marketing text</label>
+      <textarea id="etext">Guaranteed results! Act now, only 3 left. No thanks, I don't want to save money.</textarea>
+      <button id="echeck">Check for dark patterns</button>
+      <div id="eout" class="mute" style="margin-top:10px"></div>
+    </div>
+  </section>
+  <section id="out"><div class="card mute">Fill in a brief or load a sample, then generate.</div></section>
+</main>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script>
+let py;
+async function bootPy() {
+  py = await loadPyodide();
+  py.FS.mkdirTree("/home/pyodide/app");
+  for (const f of ["__init__.py","psychology.py","ethics.py","llm.py","agent.py"]) {
+    py.FS.writeFile("/home/pyodide/app/" + f, await (await fetch("py/" + f)).text());
+  }
+  py.runPython(`import sys, json\nsys.path.insert(0, "/home/pyodide")\nfrom app.agent import PsychePilot\nfrom app.psychology import INDUSTRY_PROFILES\nfrom app import ethics`);
+}
+function pyCall(code, input) { py.globals.set("payload", JSON.stringify(input ?? null)); return JSON.parse(py.runPython(code)); }
+</script>
+<script>
+const $ = id => document.getElementById(id);
+let samples = [];
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+async function init() {
+  try { await bootPy(); } catch (e) { $("boot").textContent = "⚠ Could not load Python runtime: " + e; return; }
+  $("boot").textContent = "✅ Agent ready.";
+  const inds = pyCall(`json.dumps({k: v["label"] for k, v in INDUSTRY_PROFILES.items()})`);
+  $("industry").innerHTML = Object.entries(inds).map(([k,v]) => `<option value="${k}">${esc(v)}</option>`).join("");
+  samples = await (await fetch("samples.json")).json();
+  $("sample").innerHTML = `<option value="">-- choose --</option>` + samples.map((s,i) => `<option value="${i}">${esc(s.company)}</option>`).join("");
+}
+$("sample").onchange = e => {
+  const s = samples[e.target.value]; if (!s) return;
+  ["company","industry","product","audience","goal","pain_point","offer","real_constraint","tone"].forEach(k => $(k).value = s[k] ?? "");
+  $("price").value = s.price ?? "";
+  $("facts").value = (s.facts || []).join("\n");
+  document.querySelectorAll("#channels input").forEach(c => c.checked = s.channels.includes(c.value));
+};
+$("run").onclick = async () => {
+  const brief = {
+    company:$("company").value, industry:$("industry").value, product:$("product").value, audience:$("audience").value,
+    goal:$("goal").value, channels:[...document.querySelectorAll("#channels input:checked")].map(c=>c.value),
+    price:$("price").value ? Number($("price").value) : null, pain_point:$("pain_point").value, offer:$("offer").value,
+    facts:$("facts").value.split("\n").filter(Boolean), real_constraint:$("real_constraint").value, tone:$("tone").value
+  };
+  $("out").innerHTML = `<div class="card mute">Thinking like a marketing psychologist…</div>`;
+  if (!py) return;
+  await new Promise(r => setTimeout(r, 30));
+  try { render(pyCall(`json.dumps(PsychePilot().run(json.loads(payload)))`, brief)); }
+  catch (e) { $("out").innerHTML = `<div class="card bad">Error: ${esc(e)}</div>`; }
+};
+function cls(s){ return s>=85?"ok":s>=70?"warn":"bad"; }
+function render(d) {
+  const p = d.audience_profile, st = d.strategy;
+  let h = `<div class="card"><h2>1 · Audience psychology</h2>
+    ${p.traits.map(t=>`<span class="pill">${esc(t)}</span>`).join("")}
+    <h3>Motivations</h3><div class="mute">${p.motivations.map(esc).join(" · ")}</div>
+    <h3>Likely objections</h3><div class="mute">${p.objections.map(esc).join("<br>")}</div>
+    <h3>Decision style</h3><div class="mute">${esc(p.decision_style)}</div></div>`;
+  h += `<div class="card"><h2>2 · Strategy (${esc(st.funnel_stage)} stage)</h2><table><tr><th>Principle</th><th>Score</th><th>Why</th><th>Avoid</th></tr>
+    ${st.selected.map(s=>`<tr><td><b>${esc(s.name)}</b></td><td>${s.score}</td><td>${esc(s.why)}</td><td class="mute">${esc(s.avoid)}</td></tr>`).join("")}</table>
+    ${st.skipped.length?`<p class="mute">Skipped (never faked): ${st.skipped.map(s=>esc(s.key)).join(", ")}</p>`:""}</div>`;
+  const checks = Object.fromEntries(d.ethics.checks.map(c=>[c.channel+c.variant, c]));
+  h += `<div class="card"><h2>3 · Campaign assets (A/B)</h2>`;
+  for (const [ch, v] of Object.entries(d.assets)) {
+    h += `<h3>${esc(ch.replace("_"," "))}</h3><div class="grid2">`;
+    for (const k of ["A","B"]) {
+      const c = checks[ch+k];
+      h += `<div class="variant"><b>Variant ${k} · ${esc(v[k].principle)} · ethics <span class="score ${cls(c.score)}">${c.score}</span>${c.auto_rewritten?" (auto-fixed)":""}</b>\n` +
+        Object.entries(v[k]).filter(([f])=>f!=="principle").map(([f,t])=>`<b>${esc(f)}:</b> ${esc(t)}`).join("\n") + `</div>`;
+    }
+    h += `</div>`;
+  }
+  h += `</div><div class="card"><h2>4 · Ethics guardrail</h2>Average score: <span class="score ${cls(d.ethics.average_score)}">${d.ethics.average_score}</span> · ${d.ethics.all_passed?'<span class="ok">all passed</span>':'<span class="warn">review flagged items</span>'}</div>`;
+  h += `<div class="card"><h2>5 · A/B test plan</h2><table><tr><th>Channel</th><th>Metric</th><th>Baseline*</th><th>Per variant</th></tr>
+    ${d.experiments.map(e=>`<tr><td>${esc(e.channel)}</td><td>${esc(e.metric)}</td><td>${(e.assumed_baseline*100).toFixed(1)}%</td><td>${e.sample_per_variant.toLocaleString()}</td></tr>`).join("")}</table>
+    <p class="mute">*Assumed baseline. Detects a 20% relative lift at 95% confidence, 80% power.</p></div>`;
+  h += `<div class="card"><h2>Agent trace</h2><table>${d.trace.map(t=>`<tr><td>${esc(t.step)}</td><td>${esc(t.mode)}</td><td>${t.ms} ms</td></tr>`).join("")}</table></div>`;
+  $("out").innerHTML = h;
+}
+$("echeck").onclick = () => {
+  if (!py) return;
+  const r = pyCall(`json.dumps(ethics.check_text(json.loads(payload)))`, $("etext").value);
+  $("eout").innerHTML = `Score: <span class="score ${cls(r.score)}">${r.score}</span> · ${r.passed ? '<span class="ok">passed</span>' : '<span class="bad">flagged</span>'}<br>` +
+    r.issues.map(i => `<b>${esc(i.match)}</b> (${esc(i.severity)}): ${esc(i.why)} <i>Fix: ${esc(i.fix)}</i>`).join("<br>");
+};
+init();
+</script>
+</body>
+</html>

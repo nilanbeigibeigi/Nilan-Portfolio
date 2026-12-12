@@ -1,0 +1,72 @@
+[
+  {
+    "company": "Maple & Crumb Bakery",
+    "industry": "food_beverage",
+    "product": "weekly fresh-bread subscription box",
+    "audience": "busy local families in the neighbourhood",
+    "goal": "conversion",
+    "channels": ["email", "social", "landing"],
+    "price": 24,
+    "pain_point": "stale grocery-store bread and last-minute shopping trips",
+    "offer": "free sample loaf",
+    "facts": ["Baked every morning before 6 a.m.", "4.8-star average from 312 local reviews"],
+    "real_constraint": "Only 40 boxes per week because everything is baked by hand",
+    "tone": "warm"
+  },
+  {
+    "company": "LedgerLeaf",
+    "industry": "b2b_saas",
+    "product": "AI bookkeeping assistant for small businesses",
+    "audience": "small business owners and finance managers",
+    "goal": "leads",
+    "channels": ["email", "ad", "sales_call"],
+    "price": 49,
+    "pain_point": "8+ hours a month lost to manual receipt entry",
+    "offer": "free 14-day trial",
+    "facts": ["SOC 2 Type II certified", "Used by 1,200 small businesses"],
+    "real_constraint": "",
+    "tone": "professional"
+  },
+  {
+    "company": "Harbourline Realty",
+    "industry": "real_estate",
+    "product": "first-time buyer home-search coaching",
+    "audience": "first-time home buyers in their late 20s",
+    "goal": "leads",
+    "channels": ["ad", "landing", "sales_call"],
+    "price": null,
+    "pain_point": "confusion about mortgages, offers and inspections",
+    "offer": "free first-time buyer checklist",
+    "facts": ["15 years helping buyers in the region"],
+    "real_constraint": "",
+    "tone": "reassuring"
+  },
+  {
+    "company": "PulseBox Fitness",
+    "industry": "fitness_wellness",
+    "product": "beginner group strength classes",
+    "audience": "beginners new to the gym who feel intimidated",
+    "goal": "conversion",
+    "channels": ["social", "email"],
+    "price": 89,
+    "pain_point": "not knowing where to start and feeling judged",
+    "offer": "free first class",
+    "facts": [],
+    "real_constraint": "",
+    "tone": "encouraging"
+  },
+  {
+    "company": "Brightpath Tutoring",
+    "industry": "education",
+    "product": "online math tutoring for high-school students",
+    "audience": "parents of students who struggle with math",
+    "goal": "retention",
+    "channels": ["email", "sales_call"],
+    "price": 180,
+    "pain_point": "falling grades and homework stress at home",
+    "offer": "free progress report",
+    "facts": ["All tutors hold a math or engineering degree"],
+    "real_constraint": "",
+    "tone": "supportive"
+  }
+]
