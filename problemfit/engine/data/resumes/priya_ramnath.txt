@@ -1,0 +1,19 @@
+Priya Ramnath
+priya.r@example.com | 778-555-0199 | 1200 Harbour Way, Burnaby BC V5C 1A1
+
+EXPERIENCE
+Dispatch Supervisor — Copperline Movers (fictional), 2021–2025
+- Built an Excel/VBA tool that reconciles crew timesheets, job confirmations and invoices automatically — cutting daily reconciliation from 3 hours to 25 minutes and reducing billing disputes by 60%
+- Set up automatic SMS status updates to customers (booked, crew en route, delivered) by connecting our booking sheet to a texting service — inbound "where is my crew" calls dropped 40%
+- Trained 14 dispatchers and movers on the new tools with one-page guides and short shift-start sessions; everyone was using them within 3 weeks
+- Ran daily dispatch for 22 trucks and handled route changes, driver scheduling and customer escalations
+
+Dispatcher — Copperline Movers (fictional), 2019–2021
+- Scheduled crews and trucks for 30–40 jobs per day and coordinated with drivers by phone and radio
+- Noticed recurring invoice mismatches and documented the root causes for the owner
+
+SKILLS
+Excel (VBA, Power Query); Google Sheets; basic SQL; Customer service; Scheduling
+
+EDUCATION
+Diploma, Business Operations — Northgate College (fictional), graduated 2019

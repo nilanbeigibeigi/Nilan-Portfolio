@@ -1,0 +1,18 @@
+Tomas Ellery
+tomas.ellery@example.com | 604-555-0177 | github.com/tellery-demo
+
+EXPERIENCE
+Software Developer — Larkspur Digital (fictional agency), 2022–Present
+- Developed REST APIs in Python (FastAPI) and a React front-end for a booking platform used by 3 client businesses
+- Built an integration that syncs orders between a Shopify-style storefront and a client's legacy inventory database via webhooks, removing manual re-keying of about 200 orders a week
+- Implemented automated email notifications for order status changes for one retail client
+- Wrote unit tests and CI pipelines; deployed services to AWS
+
+PROJECTS
+- Built a personal expense tracker web app with Python, SQL and a simple dashboard
+
+SKILLS
+Python; JavaScript; React; FastAPI; SQL; AWS; Docker; Git; REST APIs; Webhooks
+
+EDUCATION
+Diploma, Computer Systems Technology — Kestrel Institute of Technology (fictional), 2022

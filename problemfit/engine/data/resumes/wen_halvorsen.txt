@@ -1,0 +1,18 @@
+Wen Halvorsen
+wen.halvorsen@example.com | 604-555-0133
+
+PROJECTS
+- Built a sentiment classifier for product reviews using Python and scikit-learn (84% accuracy) as a capstone project
+- Created a Power BI dashboard analysing public transit ridership trends for a course assignment
+- Developed a machine learning model to predict housing prices with feature engineering in pandas
+
+EXPERIENCE
+Data Intern — Alderbank Credit Union (fictional), Summer 2025
+- Helped clean and validate member survey data in SQL and Excel
+- Supported the analytics team with weekly reporting
+
+SKILLS
+Python; pandas; scikit-learn; SQL; Power BI; Tableau; Machine Learning; Data Visualization
+
+EDUCATION
+B.Tech, Data Science — Seaford Polytechnic (fictional), Class of 2025

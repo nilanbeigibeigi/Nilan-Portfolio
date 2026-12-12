@@ -1,0 +1,17 @@
+[
+ "problemfit/__init__.py",
+ "problemfit/capabilities.py",
+ "problemfit/cli.py",
+ "problemfit/models.py",
+ "problemfit/pipeline.py",
+ "problemfit/providers.py",
+ "problemfit/redact.py",
+ "problemfit/scoring.py",
+ "problemfit/web.py",
+ "data/brief_quillbay.json",
+ "data/resumes/ana_duarte.txt",
+ "data/resumes/jordan_vale.txt",
+ "data/resumes/priya_ramnath.txt",
+ "data/resumes/tomas_ellery.txt",
+ "data/resumes/wen_halvorsen.txt"
+]

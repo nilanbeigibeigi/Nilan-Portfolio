@@ -1,0 +1,22 @@
+Jordan Vale
+jordan.vale@example.com | (604) 555-0142 | linkedin.com/in/jordanvale-demo
+
+SUMMARY
+Results-driven data analyst passionate about leveraging Python, SQL, machine learning and cloud data pipeline technologies to drive data-driven decision making.
+
+EXPERIENCE
+Data Analyst — Brightmoor Insurance Group (fictional), 2023–Present
+- Responsible for creating dashboards in Power BI and Tableau for various stakeholders
+- Involved in ETL processes and data pipeline maintenance using Airflow and Snowflake
+- Exposure to machine learning models for customer churn in a team setting
+- Supported senior analysts with SQL queries and ad-hoc reporting requests
+
+Junior Analyst — Fernhill Marketing (fictional), 2022–2023
+- Assisted with weekly KPI dashboard updates and data cleaning tasks
+- Participated in AWS migration project as part of a team of 12
+
+SKILLS
+Python; SQL; Power BI; Tableau; ETL; Airflow; Snowflake; dbt; AWS; Machine Learning; Data Pipeline; Dashboard Design; Agile; Stakeholder Management
+
+EDUCATION
+B.Sc. Statistics — Westmere University (fictional), Class of 2022

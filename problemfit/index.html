@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProblemFit — hire for the problems you actually have</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="demo-banner">
+  <span id="boot">Loading…</span>
+  <span class="links"><a href="https://github.com/nilanbeigibeigi/problemfit" target="_blank" rel="noopener">Source on GitHub</a>
+  · <a href="../#work">← Nilan's portfolio</a></span>
+</div>
+<header class="top">
+  <div class="brand">
+    <span class="mark">◐</span>
+    <div>
+      <h1>ProblemFit</h1>
+      <p>Hire for the problems you actually have — not the keywords you happened to write.</p>
+    </div>
+  </div>
+  <div class="controls">
+    <label>Reasoning
+      <select id="provider"><option value="offline">In-browser engine (offline)</option></select>
+    </label>
+    <label class="check"><input type="checkbox" id="blind"> Blind mode</label>
+    <button id="loadDemo" class="ghost">Load demo</button>
+  </div>
+</header>
+
+<main>
+  <section class="step">
+    <div class="step-head">
+      <span class="num">01</span>
+      <div><h2>What's broken?</h2><p>Describe the problems this hire must fix. Not a skills list.</p></div>
+    </div>
+    <div class="row2">
+      <input id="company" placeholder="Company">
+      <input id="role" placeholder="Role title">
+    </div>
+    <div id="problems"></div>
+    <div class="actions">
+      <button id="addProblem" class="ghost">+ Add problem</button>
+      <details class="messy">
+        <summary>Or paste a messy description and let it be structured</summary>
+        <textarea id="rawBrief" rows="5" placeholder="e.g. our dispatchers waste hours every day fixing spreadsheets, customers keep calling us..."></textarea>
+        <button id="structure" class="ghost">Structure into problems</button>
+      </details>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-head">
+      <span class="num">02</span>
+      <div><h2>Candidates</h2><p>Drop .txt, .pdf or .docx resumes, or paste text. Identifiers are stripped before scoring.</p></div>
+    </div>
+    <label class="drop" id="drop">
+      <input type="file" id="files" multiple accept=".txt,.pdf,.docx,.md">
+      <span>Drop resumes here or click to choose</span>
+    </label>
+    <details class="messy">
+      <summary>Paste a resume</summary>
+      <textarea id="paste" rows="6"></textarea>
+      <button id="addPaste" class="ghost">Add pasted resume</button>
+    </details>
+    <ul id="resumeList" class="chips"></ul>
+  </section>
+
+  <div class="runbar">
+    <button id="run" class="primary">Match against problems →</button>
+    <span id="status"></span>
+  </div>
+
+  <section id="results" hidden>
+    <div class="step-head">
+      <span class="num">03</span>
+      <div><h2>Problem-fit matrix</h2><p id="resultMeta"></p></div>
+    </div>
+    <div class="legend">
+      <span class="lv l0">No evidence</span><span class="lv l1">Adjacent</span><span class="lv l2">Transferable</span><span class="lv l3">Direct</span><span class="lv l4">Proven</span>
+    </div>
+    <div class="table-wrap"><table id="matrix"></table></div>
+    <div id="insight" class="insight"></div>
+    <div id="detail"></div>
+    <details class="audit"><summary>Audit log</summary><ol id="audit"></ol></details>
+  </section>
+</main>
+
+<footer>AI recommends, people decide. Scores are evidence summaries, not verdicts — every claim links back to the candidate's own words.</footer>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.27.2/full/pyodide.js"></script>
+<script src="browser-backend.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

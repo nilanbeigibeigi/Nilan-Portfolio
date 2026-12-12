@@ -1,0 +1,68 @@
+{
+  "company": "Quillbay Freight (fictional)",
+  "role_title": "Operations Data & Automation Analyst",
+  "context": "Regional carrier, ~40 trucks, 3 dispatchers, 6-person office. Runs on spreadsheets, a basic accounting system and phone calls. Previous attempt to roll out a transport management system was abandoned after 4 months.",
+  "problems": [
+    {
+      "id": "P1",
+      "title": "Dispatchers lose ~3 hours a day reconciling spreadsheets",
+      "description": "Every day dispatch manually reconciles driver logs, delivery confirmations and the billing sheet across three separate spreadsheets. It takes about 3 hours a day and mismatches cause billing disputes with customers.",
+      "success_looks_like": "Reconciliation takes under 30 minutes, errors drop sharply, billing disputes become rare.",
+      "capabilities": [
+        "data_reconciliation",
+        "process_automation",
+        "operations_domain"
+      ],
+      "priority": "critical"
+    },
+    {
+      "id": "P2",
+      "title": "Customers keep calling to ask where their shipment is",
+      "description": "There are no proactive status updates. Customers phone the office asking where is my shipment, and the support person spends most of the day answering tracking calls instead of handling real issues.",
+      "success_looks_like": "Customers get automatic status updates; inbound tracking calls fall by at least a third.",
+      "capabilities": [
+        "customer_communication",
+        "process_automation",
+        "systems_integration"
+      ],
+      "priority": "high"
+    },
+    {
+      "id": "P3",
+      "title": "Leadership has no visibility on cost per route",
+      "description": "The owners make pricing and route decisions on gut feel. Fuel, overtime and driver cost data exist but nobody turns them into a cost per route or margin view.",
+      "success_looks_like": "A simple weekly report or dashboard showing cost and margin per route that leadership actually uses.",
+      "capabilities": [
+        "decision_analytics",
+        "cost_reduction",
+        "operations_domain"
+      ],
+      "priority": "medium"
+    },
+    {
+      "id": "P4",
+      "title": "New tools fail because staff don't adopt them",
+      "description": "The last software rollout was abandoned because dispatchers and drivers kept going back to the old way. Any new system has to be adopted by a non-technical crew.",
+      "success_looks_like": "Whatever is built is used daily by the crew without the analyst babysitting it.",
+      "capabilities": [
+        "change_adoption",
+        "stakeholder_leadership",
+        "operations_domain"
+      ],
+      "priority": "high"
+    }
+  ],
+  "ats_keywords": [
+    "Python",
+    "SQL",
+    "Power BI",
+    "Tableau",
+    "ETL",
+    "Airflow",
+    "machine learning",
+    "AWS",
+    "data pipeline",
+    "dashboard",
+    "Snowflake"
+  ]
+}
