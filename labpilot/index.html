@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LabPilot · Understand your lab results, find the right care</title>
+<meta name="description" content="Privacy-first lab report navigator: scan a blood test, see what's out of range, know how urgent it is and which doctor to see. Runs fully in your browser." />
+<style>
+  :root { --bg:#f6f8fb; --card:#fff; --line:#e3e8ef; --text:#1b2330; --mute:#5b6678; --acc:#1f6feb;
+          --ok:#1a7f4b; --okbg:#e7f6ee; --mild:#8a6100; --mildbg:#fff6dc; --notable:#b54708; --notbg:#fff0e5; --crit:#b42318; --critbg:#fdecea; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+  header { background:#0d1b2a; color:#fff; padding:28px 24px; }
+  header .wrap { max-width:980px; margin:auto; }
+  header h1 { margin:0; font-size:26px; } header p { margin:6px 0 0; color:#c4d0e0; }
+  main { max-width:980px; margin:auto; padding:20px 16px 60px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:16px; }
+  .safety { background:var(--critbg); border-color:#f5c2bd; color:#7a1a12; }
+  .safety b { color:var(--crit); }
+  h2 { font-size:18px; margin:0 0 12px; } h3 { font-size:15px; margin:16px 0 8px; }
+  .step { display:inline-block; background:var(--acc); color:#fff; border-radius:999px; width:26px; height:26px; text-align:center; line-height:26px; font-size:14px; margin-right:8px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  button, .btn { border:1px solid var(--acc); background:var(--acc); color:#fff; padding:9px 14px; border-radius:9px; font-weight:600; cursor:pointer; font:inherit; font-size:14px; text-decoration:none; display:inline-block; }
+  button.ghost, .btn.ghost { background:#fff; color:var(--acc); }
+  button:disabled { opacity:.5; cursor:wait; }
+  input, select, textarea { font:inherit; font-size:14px; padding:8px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+  textarea { width:100%; min-height:120px; font-family: ui-monospace, Consolas, monospace; font-size:13px; }
+  .drop { border:2px dashed #b8c4d6; border-radius:12px; padding:22px; text-align:center; background:#fafcff; cursor:pointer; }
+  .drop.over { border-color:var(--acc); background:#eef4ff; }
+  .mute { color:var(--mute); font-size:14px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--mute); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+  td input { width:80px; padding:5px; }
+  .chip { display:inline-block; padding:2px 9px; border-radius:999px; font-size:12px; font-weight:700; }
+  .normal { color:var(--ok); background:var(--okbg); } .mild { color:var(--mild); background:var(--mildbg); }
+  .notable { color:var(--notable); background:var(--notbg); } .critical { color:var(--crit); background:var(--critbg); }
+  .unknown { color:var(--mute); background:#eef1f5; }
+  .urgency { border-radius:14px; padding:18px 20px; margin-bottom:16px; border:1px solid transparent; }
+  .urgency h2 { margin:0 0 6px; }
+  .urgency.critical { background:var(--critbg); border-color:#f5c2bd; } .urgency.notable { background:var(--notbg); border-color:#f9d3b4; }
+  .urgency.mild { background:var(--mildbg); border-color:#f3dfa2; } .urgency.normal { background:var(--okbg); border-color:#b9e4cc; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; } @media (max-width:760px){ .grid2{ grid-template-columns:1fr; } td input{ width:60px; } }
+  ul { margin:6px 0; padding-left:20px; } li { margin:4px 0; }
+  .progress { height:8px; background:#e8edf5; border-radius:99px; overflow:hidden; margin-top:10px; display:none; }
+  .progress div { height:100%; width:0; background:var(--acc); transition:width .2s; }
+  footer { max-width:980px; margin:auto; padding:0 16px 40px; color:var(--mute); font-size:13px; }
+  .hidden { display:none; }
+  @media print { header, #inputCard, #reviewCard, .noprint, footer { display:none !important; } body { background:#fff; } .card { border:none; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>🧪 LabPilot</h1>
+  <p>Understand your lab results in plain language, know how urgent they are, and find the right care near you.</p>
+</div></header>
+
+<main>
+  <div class="card safety">
+    <b>Not a diagnosis.</b> LabPilot explains the numbers on a lab report. It does not diagnose conditions or recommend medications.
+    <b>If you feel very unwell</b> (chest pain, trouble breathing, confusion, fainting, severe bleeding), <b>call 911 or your local emergency number now.</b>
+  </div>
+
+  <div class="card" id="inputCard">
+    <h2><span class="step">1</span>Add your lab report</h2>
+    <div class="drop" id="drop">
+      <b>Drop a photo or PDF of a lab report here</b>, or click to choose a file<br>
+      <span class="mute">Blood tests, chemistry panels, thyroid, cholesterol, vitamins… Read on your device. Nothing is uploaded.</span>
+      <input type="file" id="file" accept="image/*,application/pdf" class="hidden" />
+    </div>
+    <div class="progress" id="prog"><div></div></div>
+    <p class="mute" id="status"></p>
+    <h3>No report handy? Try a fictional sample</h3>
+    <div class="row" id="samples"></div>
+    <h3>Or paste the report text</h3>
+    <textarea id="paste" placeholder="e.g.  Hemoglobin   118   g/L   120 - 160   L"></textarea>
+    <div class="row" style="margin-top:8px"><button class="ghost" id="readPaste">Read pasted text</button></div>
+    <p class="mute">Works with lab reports that print a reference range. X-rays, MRIs, scans and microscope images are not supported: reading those safely needs approved medical-imaging AI.</p>
+  </div>
+
+  <div class="card hidden" id="reviewCard">
+    <h2><span class="step">2</span>Check what LabPilot read</h2>
+    <p class="mute">Scanning can misread numbers. Compare with your report and fix anything that's wrong.</p>
+    <div style="overflow-x:auto"><table id="reviewTable"><thead><tr><th>Test</th><th>Value</th><th>Unit</th><th>Range low</th><th>Range high</th><th></th></tr></thead><tbody></tbody></table></div>
+    <div class="row" style="margin-top:10px">
+      <select id="addTest"></select><button class="ghost" id="addRow">+ Add test</button>
+      <span style="flex:1"></span><button id="analyse">Explain my results →</button>
+    </div>
+  </div>
+
+  <section id="results" class="hidden">
+    <div class="urgency" id="urgency"></div>
+
+    <div class="card">
+      <h2><span class="step">3</span>Your results in plain language</h2>
+      <div style="overflow-x:auto"><table id="resTable"><thead><tr><th>Test</th><th>Result</th><th>Lab range</th><th>Status</th><th>What it measures</th></tr></thead><tbody></tbody></table></div>
+      <p class="mute">Being outside a range does not mean something is wrong. Ranges are based on healthy averages, and many things (food, exercise, hydration, time of day) can shift a result.</p>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h2>👩‍⚕️ Who to see</h2>
+        <p><b id="firstDoc"></b> first.</p>
+        <div id="refs"></div>
+        <p class="mute" id="refNote"></p>
+      </div>
+      <div class="card">
+        <h2>📍 Find care near you</h2>
+        <div class="row">
+          <select id="region">
+            <option value="CA-BC">British Columbia</option><option value="CA-ON">Ontario</option><option value="CA-AB">Alberta</option>
+            <option value="CA-QC">Quebec</option><option value="CA-other">Other Canadian province</option><option value="US">United States</option><option value="other">Other country</option>
+          </select>
+          <input id="city" placeholder="City (e.g. Burnaby)" style="flex:1;min-width:140px" />
+        </div>
+        <div class="row" style="margin-top:8px"><button class="ghost" id="geo">Use my location</button><button id="findCare">Show options</button></div>
+        <p id="line" class="mute"></p>
+        <ul id="care"></ul>
+        <p class="mute">Opens Google Maps in a new tab. Your location is only sent if you click these links.</p>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card"><h2>❓ Questions for your doctor</h2><ul id="qDoc"></ul></div>
+      <div class="card"><h2>💊 Questions for your pharmacist</h2><ul id="qPharm"></ul>
+        <p class="mute">LabPilot never suggests medicines. A pharmacist can check whether anything you already take affects these results.</p></div>
+    </div>
+
+    <div class="row noprint">
+      <button id="print">🖨 Print / save as PDF for your appointment</button>
+      <button class="ghost" id="restart">Start over</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><b>Privacy:</b> your report is read and analysed entirely in this browser tab. It is never uploaded or stored. Closing the tab erases it.</p>
+  <p><b>Sources:</b> labs' own printed reference ranges. Critical-value defaults follow LabCorp's published adult critical (panic) values; every lab sets its own. All sample reports are fictional.</p>
+  <p>Built by <b>Nilan Beigi</b> · Vanilla JS · Tesseract.js (on-device OCR) · pdf.js ·
+    <a href="https://github.com/nilanbeigibeigi/Nilan-Portfolio/tree/main/labpilot" target="_blank">Source code</a></p>
+</footer>
+
+<script src="engine.js"></script>
+<script src="samples.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
