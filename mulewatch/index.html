@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MuleWatch · Real-time scam payment and money-mule detection</title>
+<meta name="description" content="MuleWatch scores every instant payment in real time, stops scam payments with smart friction, and finds money-mule rings with graph analytics. The ML model runs live in your browser with ONNX Runtime Web." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--line:#e1e4ea;--ink:#141821;--mute:#5f6778;--acc:#5b4bd6;--accbg:#eeebff;--hdr:#12131c;
+ --allow:#2f7a3e;--allowbg:#e6f3e8;--fric:#9a6700;--fricbg:#fff4d6;--hold:#c0262d;--holdbg:#fdeaea;--miss:#b54708;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1016;--card:#161922;--line:#262b38;--ink:#e8eaf0;--mute:#9aa1b2;--acc:#a99bff;--accbg:#262046;--hdr:#08090e;
+ --allow:#7fd18f;--allowbg:#16301c;--fric:#f2cf5b;--fricbg:#342b0c;--hold:#ff8a8a;--holdbg:#3b1618;--miss:#ffab70}}
+:root[data-theme="dark"]{--bg:#0e1016;--card:#161922;--line:#262b38;--ink:#e8eaf0;--mute:#9aa1b2;--acc:#a99bff;--accbg:#262046;--hdr:#08090e;
+ --allow:#7fd18f;--allowbg:#16301c;--fric:#f2cf5b;--fricbg:#342b0c;--hold:#ff8a8a;--holdbg:#3b1618;--miss:#ffab70}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:15px}
+a{color:var(--acc)}
+header{background:var(--hdr);color:#fff;padding:26px 16px 22px}
+.wrap{max-width:1180px;margin:0 auto}
+header .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+header h1{margin:0;font-size:26px;display:flex;gap:10px;align-items:center;letter-spacing:-.01em}
+header p{margin:6px 0 0;color:#c3c7d6;max-width:66ch}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pill{border:1px solid #30344a;border-radius:999px;padding:3px 10px;font-size:12.5px;color:#d5d8e6}
+.pill i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#f2cf5b;margin-right:6px;vertical-align:1px}
+.pill.ok i{background:#7fd18f}.pill.bad i{background:#ff8a8a}
+.themebtn{background:transparent;border:1px solid #30344a;color:#d5d8e6;border-radius:9px;padding:6px 10px;cursor:pointer;font:inherit;font-size:13px}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 50px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+h2{font-size:16.5px;margin:0 0 10px}h3{font-size:12px;margin:14px 0 8px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.mute{color:var(--mute);font-size:13.5px}
+.controls{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+button.btn{border:1px solid var(--acc);background:var(--acc);color:#fff;padding:8px 14px;border-radius:9px;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+button.ghost{background:transparent;color:var(--acc)}
+.ctl{display:flex;flex-direction:column;min-width:170px;flex:1}
+.ctl label{display:flex;justify-content:space-between;font-size:13px;font-weight:600}
+.ctl b{font-family:var(--mono);color:var(--acc)}
+input[type=range]{accent-color:var(--acc);width:100%}
+.toggle{display:flex;gap:7px;align-items:center;font-size:13.5px;font-weight:600}
+.toggle input{accent-color:var(--acc);width:16px;height:16px}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:14px 0}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:480px){.kpis{grid-template-columns:1fr 1fr}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.kpi b{display:block;font-family:var(--mono);font-size:19px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi span{font-size:12px;color:var(--mute)}
+.kpi.good b{color:var(--allow)}.kpi.bad b{color:var(--hold)}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:start}@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.feed{display:flex;flex-direction:column;gap:6px;max-height:560px;overflow:auto}
+.tx{display:grid;grid-template-columns:62px 1fr 92px 86px;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:13px}
+.tx .who{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--mono);font-size:12px}
+.tx .amt{font-family:var(--mono);text-align:right}
+.tx .why{grid-column:1/-1;font-size:12.5px;color:var(--mute);margin-top:-2px}
+.tx.hold{border-color:var(--hold)}.tx.friction{border-color:var(--fric)}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:3px}.bar i{display:block;height:100%;background:var(--acc)}
+.chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;text-align:center}
+.c-allow{color:var(--allow);background:var(--allowbg)}.c-friction{color:var(--fric);background:var(--fricbg)}.c-hold{color:var(--hold);background:var(--holdbg)}
+.truth{font-size:11.5px;font-weight:600}
+.t-ok{color:var(--allow)}.t-miss{color:var(--miss)}.t-fa{color:var(--fric)}
+#graph{width:100%;height:420px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin-top:8px}
+.legend span::before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.friction-box{border:1px dashed var(--fric);border-radius:12px;padding:12px 14px;background:var(--fricbg);margin-top:12px;font-size:14px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:20px 0 14px;overflow-x:auto}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 14px;font:inherit;font-weight:600;color:var(--mute);cursor:pointer;white-space:nowrap}
+.tabs button.on{color:var(--ink);border-color:var(--acc)}
+.panel{display:none}.panel.on{display:block}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
+td.num,th.num{text-align:right;font-family:var(--mono)}
+.tablewrap{overflow-x:auto}
+.imp{display:grid;grid-template-columns:230px 1fr 60px;gap:8px;align-items:center;font-size:13px;margin:3px 0}
+@media(max-width:600px){.imp{grid-template-columns:140px 1fr 50px}}
+.imp .b{height:10px;background:var(--acc);border-radius:4px}
+.arch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}@media(max-width:800px){.arch{grid-template-columns:1fr 1fr}}
+.arch div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px}
+.arch b{display:block;color:var(--acc);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.verdict{border-left:3px solid var(--hold);background:var(--holdbg);padding:10px 12px;border-radius:0 8px 8px 0;margin:8px 0 12px}
+footer{max-width:1180px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top">
+    <div>
+      <h1><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#a99bff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5l2.6 8.3M16 7.5l-2.6 8.3M8.5 6h7"/></svg>MuleWatch</h1>
+      <p>Scores every instant payment in real time, slows down the ones that look like a scam, and finds the money-mule rings the stolen money flows through. The model is running live in this browser tab.</p>
+    </div>
+    <button class="themebtn" id="theme" aria-label="Toggle light or dark theme">◐ Theme</button>
+  </div>
+  <div class="pills"><span class="pill">Fictional bank: Cedar Coast Credit Union · synthetic data</span><span class="pill" id="engPill"><i></i>Loading model…</span><span class="pill" id="agreePill"><i></i>Cross-check pending</span></div>
+</div></header>
+
+<main>
+  <section class="card">
+    <div class="controls">
+      <button class="btn" id="play">▶ Start the stream</button>
+      <button class="btn ghost" id="reset">Reset</button>
+      <div class="ctl"><label>Speed <b id="vSpeed">40/s</b></label><input type="range" id="speed" min="5" max="400" step="5" value="40" /></div>
+      <div class="ctl"><label>Friction above <b id="vTf"></b></label><input type="range" id="tf" min="0.005" max="0.5" step="0.005" /></div>
+      <div class="ctl"><label>Hold above <b id="vTh"></b></label><input type="range" id="th" min="0.01" max="0.95" step="0.01" /></div>
+      <label class="toggle"><input type="checkbox" id="truth" checked /> Show what really happened</label>
+    </div>
+    <p class="mute" style="margin:8px 0 0" id="streamNote"></p>
+  </section>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="grid">
+    <div class="card">
+      <h2>Live payments</h2>
+      <div class="feed" id="feed"></div>
+    </div>
+    <div class="card">
+      <h2>Money-mule rings found by the nightly graph job</h2>
+      <svg id="graph" role="img" aria-label="Network graph of detected money-mule rings"></svg>
+      <div class="legend"><span style="--c:#c0262d">Mule account</span><span style="--c:#3a3f52">Cash-out (crypto exchange)</span><span style="--c:#d9a400">Victim paying in (live)</span></div>
+      <p class="mute" id="ringNote"></p>
+      <div class="friction-box" id="fricBox"><b>What a customer sees on "Friction":</b><br>"Before you send $<span id="fricAmt">…</span>: did someone call, text or message you and ask you to make this payment? Banks, police and the CRA will never ask you to move money to keep it safe."<br><span class="mute">[ Yes, someone asked me ] [ No, I'm paying for something I chose ]</span></div>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button class="on" data-tab="model">How good is the model?</button>
+    <button data-tab="drift">Drift monitor</button>
+    <button data-tab="arch">How it's built</button>
+  </nav>
+  <section class="panel on" id="p-model"><div class="card" id="modelCard"></div></section>
+  <section class="panel" id="p-drift"><div class="card" id="driftCard"></div></section>
+  <section class="panel" id="p-arch"><div class="card">
+    <h2>Architecture</h2>
+    <div class="arch">
+      <div><b>1 · Simulate</b>Agent-based fictional bank: 5,000 customers, scam crews, 21+ mule rings, SIM-swap takeovers, legit look-alikes, a tactic change in week 8.</div>
+      <div><b>2 · Stream</b>Payments → Kafka / Redpanda topic → consumer → decisions topic. p99 scoring latency under 1 ms.</div>
+      <div><b>3 · Features</b>One online feature engine for training <i>and</i> serving (no train/serve skew). A test proves no feature sees the future.</div>
+      <div><b>4 · Graph</b>Nightly job: fan-in from strangers + money passed on within 12 h → connected groups / Louvain → ring score as a feature.</div>
+      <div><b>5 · Model</b>LightGBM, time-based split, decision thresholds chosen by <i>cost</i>, not accuracy. Bootstrap CIs for every claim.</div>
+      <div><b>6 · Explain</b>Reason codes for every flagged payment (tree path attribution).</div>
+      <div><b>7 · MLOps</b>MLflow tracking, Evidently + PSI drift checks that trigger retraining, GitHub Actions quality gate.</div>
+      <div><b>8 · Serve anywhere</b>ONNX in the browser (this page), ONNX Runtime in the consumer, or a pure-Python tree walker. Tests prove all agree.</div>
+    </div>
+    <h3>Honest limits</h3>
+    <p>All data is synthetic. Real fraud is rarer, messier and adversarial, so real-world scores are much lower than these. Labels arrive late in real life (a victim reports days later); here they are known immediately. The friction-effectiveness numbers (a warning stops 40% of scams) are assumptions to be measured in an A/B test. Customer age is used only as a context signal, and a real deployment needs a fairness review.</p>
+  </div></section>
+</main>
+
+<footer>
+  <p>Built by <b>Nilan Beigi</b> · Python · LightGBM · NetworkX · Kafka/Redpanda · MLflow · Evidently · ONNX Runtime Web · d3 · <a href="https://github.com/nilanbeigibeigi/Nilan-Portfolio/tree/main/mulewatch" target="_blank" rel="noopener">Source code</a> · <a href="https://nilanbeigibeigi.github.io/Nilan-Portfolio/" target="_blank" rel="noopener">Portfolio</a></p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="web/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+data/events.jsonl
+data/features.parquet
+data/sample_events.jsonl
+data/meta.json
+mlflow.db
+mlruns/
+mlartifacts/
+reports/drift_report.html
+__pycache__/
+.pytest_cache/

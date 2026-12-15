@@ -1,0 +1,157 @@
+{
+ "reference_days": "43-49",
+ "current_days": "50-59",
+ "pr_auc_reference": 0.9063,
+ "pr_auc_current": 0.748,
+ "pr_auc_drop": 0.1583,
+ "fraud_features_shifted": [
+  "receiver_age_days_log",
+  "sender_tenure_years",
+  "session_minutes",
+  "amount_vs_usual"
+ ],
+ "verdict": "RETRAIN: scam tactics changed",
+ "per_feature": [
+  {
+   "feature": "receiver_age_days_log",
+   "psi_all": 0.0011,
+   "psi_fraud": 1.1615,
+   "fraud_mean_ref": 6.679,
+   "fraud_mean_cur": 7.019
+  },
+  {
+   "feature": "sender_tenure_years",
+   "psi_all": 0.0009,
+   "psi_fraud": 0.6066,
+   "fraud_mean_ref": 6.945,
+   "fraud_mean_cur": 6.062
+  },
+  {
+   "feature": "session_minutes",
+   "psi_all": 0.0013,
+   "psi_fraud": 0.4787,
+   "fraud_mean_ref": 3.718,
+   "fraud_mean_cur": 1.89
+  },
+  {
+   "feature": "amount_vs_usual",
+   "psi_all": 0.0006,
+   "psi_fraud": 0.2831,
+   "fraud_mean_ref": 10.976,
+   "fraud_mean_cur": 6.514
+  },
+  {
+   "feature": "app_switches",
+   "psi_all": 0.0002,
+   "psi_fraud": 0.24,
+   "fraud_mean_ref": 2.843,
+   "fraud_mean_cur": 1.728
+  },
+  {
+   "feature": "log_amount",
+   "psi_all": 0.0005,
+   "psi_fraud": 0.2351,
+   "fraud_mean_ref": 6.227,
+   "fraud_mean_cur": 5.629
+  },
+  {
+   "feature": "receiver_graph_score",
+   "psi_all": 0.0002,
+   "psi_fraud": 0.153,
+   "fraud_mean_ref": 0.094,
+   "fraud_mean_cur": 0.08
+  },
+  {
+   "feature": "sender_65_plus",
+   "psi_all": 0.0,
+   "psi_fraud": 0.0671,
+   "fraud_mean_ref": 0.09,
+   "fraud_mean_cur": 0.031
+  },
+  {
+   "feature": "receiver_senders_24h",
+   "psi_all": 0.0001,
+   "psi_fraud": 0.0625,
+   "fraud_mean_ref": 1.067,
+   "fraud_mean_cur": 0.826
+  },
+  {
+   "feature": "pasted_payee",
+   "psi_all": 0.0,
+   "psi_fraud": 0.0509,
+   "fraud_mean_ref": 0.702,
+   "fraud_mean_cur": 0.595
+  },
+  {
+   "feature": "night",
+   "psi_all": 0.0002,
+   "psi_fraud": 0.0453,
+   "fraud_mean_ref": 0.174,
+   "fraud_mean_cur": 0.262
+  },
+  {
+   "feature": "new_device",
+   "psi_all": 0.0,
+   "psi_fraud": 0.043,
+   "fraud_mean_ref": 0.028,
+   "fraud_mean_cur": 0.072
+  },
+  {
+   "feature": "payee_added_min_ago",
+   "psi_all": 0.0,
+   "psi_fraud": 0.0416,
+   "fraud_mean_ref": 490.42,
+   "fraud_mean_cur": 538.511
+  },
+  {
+   "feature": "receiver_passthrough_24h",
+   "psi_all": 0.0001,
+   "psi_fraud": 0.0388,
+   "fraud_mean_ref": 0.402,
+   "fraud_mean_cur": 0.211
+  },
+  {
+   "feature": "sender_graph_score",
+   "psi_all": 0.0004,
+   "psi_fraud": 0.02,
+   "fraud_mean_ref": 0.066,
+   "fraud_mean_cur": 0.075
+  },
+  {
+   "feature": "sender_amount_24h_log",
+   "psi_all": 0.0005,
+   "psi_fraud": 0.0078,
+   "fraud_mean_ref": 3.132,
+   "fraud_mean_cur": 3.069
+  },
+  {
+   "feature": "new_payee",
+   "psi_all": 0.0001,
+   "psi_fraud": 0.0062,
+   "fraud_mean_ref": 0.567,
+   "fraud_mean_cur": 0.528
+  },
+  {
+   "feature": "external_receiver",
+   "psi_all": 0.0,
+   "psi_fraud": 0.0023,
+   "fraud_mean_ref": 0.309,
+   "fraud_mean_cur": 0.287
+  },
+  {
+   "feature": "sender_tx_24h",
+   "psi_all": 0.0,
+   "psi_fraud": 0.0008,
+   "fraud_mean_ref": 0.933,
+   "fraud_mean_cur": 0.81
+  },
+  {
+   "feature": "phone_changed_recently",
+   "psi_all": 0.0,
+   "psi_fraud": 0.0003,
+   "fraud_mean_ref": 0.067,
+   "fraud_mean_cur": 0.072
+  }
+ ],
+ "evidently_report": "reports/drift_report.html"
+}

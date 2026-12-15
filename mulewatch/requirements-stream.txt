@@ -1,0 +1,5 @@
+# the streaming consumer needs only these (onnxruntime optional: falls back to pure Python)
+kafka-python>=2.0.2
+networkx>=3.2
+onnxruntime>=1.17
+numpy>=1.26

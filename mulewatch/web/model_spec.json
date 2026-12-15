@@ -1,0 +1,59 @@
+{
+ "features": [
+  "log_amount",
+  "amount_vs_usual",
+  "sender_tx_24h",
+  "sender_amount_24h_log",
+  "new_payee",
+  "payee_added_min_ago",
+  "pasted_payee",
+  "session_minutes",
+  "app_switches",
+  "new_device",
+  "phone_changed_recently",
+  "night",
+  "external_receiver",
+  "receiver_age_days_log",
+  "receiver_senders_24h",
+  "receiver_passthrough_24h",
+  "receiver_graph_score",
+  "sender_graph_score",
+  "sender_tenure_years",
+  "sender_65_plus"
+ ],
+ "reasons": {
+  "log_amount": "Large payment",
+  "amount_vs_usual": "Much bigger than this customer usually sends",
+  "sender_tx_24h": "Many payments in 24 h",
+  "sender_amount_24h_log": "High total sent today",
+  "new_payee": "First payment to this person",
+  "payee_added_min_ago": "Payee added minutes ago",
+  "pasted_payee": "Payee details pasted (often dictated by a scammer)",
+  "session_minutes": "Unusually long session",
+  "app_switches": "Switching apps mid-payment (on a call or chat)",
+  "new_device": "New device",
+  "phone_changed_recently": "Phone number changed in the last 72 h (SIM swap)",
+  "night": "Night-time payment",
+  "external_receiver": "Money leaving the bank",
+  "receiver_age_days_log": "Receiving account is very new",
+  "receiver_senders_24h": "Receiver got money from many people today",
+  "receiver_passthrough_24h": "Receiver passes money straight on",
+  "receiver_graph_score": "Receiver looks like part of a mule ring",
+  "sender_graph_score": "Sender looks like a mule paying out",
+  "sender_tenure_years": "Customer tenure",
+  "sender_65_plus": "Customer is 65+ (targeted by impersonation scams)"
+ },
+ "thresholds": {
+  "friction": 0.01,
+  "hold": 0.03
+ },
+ "costs": {
+  "friction_legit": 1.5,
+  "hold_legit": 12.0,
+  "review": 12.0,
+  "friction_stop": 0.4,
+  "hold_stop": 0.9
+ },
+ "onnx_input": "features",
+ "onnx_output": "probabilities[:,1]"
+}

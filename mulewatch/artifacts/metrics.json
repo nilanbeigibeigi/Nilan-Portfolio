@@ -1,0 +1,226 @@
+{
+ "trained_in_s": 2.9,
+ "best_iteration": 226,
+ "thresholds": {
+  "friction": 0.01,
+  "hold": 0.03
+ },
+ "rows": {
+  "train": 126701,
+  "valid": 28479,
+  "test": 25013,
+  "drift": 35689
+ },
+ "fraud_rate_train": 0.00404,
+ "test": {
+  "pr_auc": 0.9063,
+  "roc_auc": 0.9942,
+  "recall_at_0.5pct_fpr": 0.91,
+  "recall_at_1pct_fpr": 0.938,
+  "legit_friction_rate": 0.0035,
+  "legit_hold_rate": 0.0031,
+  "fraud_amount": 198948.94,
+  "cost_with_model": 43183.67,
+  "cost_without_model": 198948.94,
+  "money_saved": 155765.27,
+  "by_kind": {
+   "account_takeover": {
+    "n": 14,
+    "caught": 1.0,
+    "held": 1.0
+   },
+   "mule_passthrough": {
+    "n": 76,
+    "caught": 0.908,
+    "held": 0.882
+   },
+   "scam_impersonation": {
+    "n": 27,
+    "caught": 0.926,
+    "held": 0.926
+   },
+   "scam_investment": {
+    "n": 33,
+    "caught": 0.909,
+    "held": 0.879
+   },
+   "scam_invoice": {
+    "n": 9,
+    "caught": 0.889,
+    "held": 0.778
+   },
+   "scam_romance": {
+    "n": 19,
+    "caught": 0.895,
+    "held": 0.895
+   }
+  }
+ },
+ "drift": {
+  "pr_auc": 0.748,
+  "roc_auc": 0.9762,
+  "recall_at_0.5pct_fpr": 0.764,
+  "recall_at_1pct_fpr": 0.805,
+  "legit_friction_rate": 0.0034,
+  "legit_hold_rate": 0.0031,
+  "fraud_amount": 121523.98,
+  "cost_with_model": 25817.66,
+  "cost_without_model": 121523.98,
+  "money_saved": 95706.32,
+  "by_kind": {
+   "account_takeover": {
+    "n": 27,
+    "caught": 1.0,
+    "held": 1.0
+   },
+   "mule_passthrough": {
+    "n": 81,
+    "caught": 0.815,
+    "held": 0.778
+   },
+   "scam_impersonation": {
+    "n": 29,
+    "caught": 0.69,
+    "held": 0.655
+   },
+   "scam_investment": {
+    "n": 32,
+    "caught": 0.656,
+    "held": 0.594
+   },
+   "scam_invoice": {
+    "n": 15,
+    "caught": 0.8,
+    "held": 0.667
+   },
+   "scam_romance": {
+    "n": 11,
+    "caught": 0.636,
+    "held": 0.545
+   }
+  }
+ },
+ "ablation_without_graph_test": {
+  "pr_auc": 0.8614,
+  "roc_auc": 0.9852,
+  "recall_at_0.5pct_fpr": 0.854,
+  "recall_at_1pct_fpr": 0.871,
+  "legit_friction_rate": 0.0054,
+  "legit_hold_rate": 0.003,
+  "fraud_amount": 198948.94,
+  "cost_with_model": 36369.66,
+  "cost_without_model": 198948.94,
+  "money_saved": 162579.28,
+  "by_kind": {
+   "account_takeover": {
+    "n": 14,
+    "caught": 1.0,
+    "held": 1.0
+   },
+   "mule_passthrough": {
+    "n": 76,
+    "caught": 0.855,
+    "held": 0.816
+   },
+   "scam_impersonation": {
+    "n": 27,
+    "caught": 0.926,
+    "held": 0.926
+   },
+   "scam_investment": {
+    "n": 33,
+    "caught": 0.848,
+    "held": 0.848
+   },
+   "scam_invoice": {
+    "n": 9,
+    "caught": 0.667,
+    "held": 0.667
+   },
+   "scam_romance": {
+    "n": 19,
+    "caught": 0.895,
+    "held": 0.789
+   }
+  }
+ },
+ "graph_effect_bootstrap_95ci": {
+  "pr_auc_gain": [
+   0.0237,
+   0.0737
+  ],
+  "dollars_saved": [
+   -34989.1404,
+   7696.3644
+  ]
+ },
+ "rules_baseline_test": {
+  "pr_auc": 0.065,
+  "roc_auc": 0.6941,
+  "recall_at_0.5pct_fpr": 0.123,
+  "recall_at_1pct_fpr": 0.247,
+  "legit_friction_rate": 0.0,
+  "legit_hold_rate": 0.0164,
+  "fraud_amount": 198948.94,
+  "cost_with_model": 101380.76,
+  "cost_without_model": 198948.94,
+  "money_saved": 97568.18,
+  "by_kind": {
+   "account_takeover": {
+    "n": 14,
+    "caught": 1.0,
+    "held": 1.0
+   },
+   "mule_passthrough": {
+    "n": 76,
+    "caught": 0.145,
+    "held": 0.145
+   },
+   "scam_impersonation": {
+    "n": 27,
+    "caught": 0.481,
+    "held": 0.481
+   },
+   "scam_investment": {
+    "n": 33,
+    "caught": 0.576,
+    "held": 0.576
+   },
+   "scam_invoice": {
+    "n": 9,
+    "caught": 0.556,
+    "held": 0.556
+   },
+   "scam_romance": {
+    "n": 19,
+    "caught": 0.526,
+    "held": 0.526
+   }
+  }
+ },
+ "global_importance": {
+  "log_amount": 0.594,
+  "receiver_age_days_log": 0.4003,
+  "sender_tenure_years": 0.3841,
+  "amount_vs_usual": 0.3591,
+  "payee_added_min_ago": 0.3021,
+  "app_switches": 0.2521,
+  "session_minutes": 0.2474,
+  "receiver_senders_24h": 0.2261,
+  "new_payee": 0.2082,
+  "receiver_graph_score": 0.1999,
+  "sender_amount_24h_log": 0.1942,
+  "pasted_payee": 0.1932,
+  "sender_graph_score": 0.1793,
+  "external_receiver": 0.1299,
+  "sender_tx_24h": 0.1214,
+  "receiver_passthrough_24h": 0.0668,
+  "night": 0.0508,
+  "sender_65_plus": 0.0425,
+  "new_device": 0.0043,
+  "phone_changed_recently": 0.0011
+ },
+ "onnx_max_abs_diff": 0.000741906854676351,
+ "onnx_decision_agreement": 0.9999600207891897,
+ "pure_python_max_abs_diff": 2.7755575615628914e-17
+}
