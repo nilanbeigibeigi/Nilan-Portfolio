@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FrostGuard · Smart fridge and freezer monitoring</title>
+<meta name="description" content="FrostGuard watches commercial fridges and freezers with a $10 ESP32, warns before food goes unsafe, predicts equipment failures days ahead and writes the food-safety log automatically. Live digital-twin demo." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#f3f6f8;--card:#fff;--line:#dfe6ec;--ink:#132029;--mute:#5d6c78;--acc:#0b7fb3;--accbg:#e3f2f9;--hdr:#0b1a24;
+ --ok:#2f7a3e;--okbg:#e6f3e8;--warn:#9a6700;--warnbg:#fff4d6;--crit:#c0262d;--critbg:#fdeaea;--cold:#0b7fb3;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1318;--card:#141d24;--line:#24323d;--ink:#e6eef3;--mute:#93a4b1;--acc:#58c4f0;--accbg:#102c3a;--hdr:#060c10;
+ --ok:#7fd18f;--okbg:#16301c;--warn:#f2cf5b;--warnbg:#342b0c;--crit:#ff8a8a;--critbg:#3b1618;--cold:#58c4f0}}
+:root[data-theme="dark"]{--bg:#0c1318;--card:#141d24;--line:#24323d;--ink:#e6eef3;--mute:#93a4b1;--acc:#58c4f0;--accbg:#102c3a;--hdr:#060c10;
+ --ok:#7fd18f;--okbg:#16301c;--warn:#f2cf5b;--warnbg:#342b0c;--crit:#ff8a8a;--critbg:#3b1618;--cold:#58c4f0}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:15px}
+a{color:var(--acc)}
+header{background:var(--hdr);color:#fff;padding:26px 16px 22px}
+.wrap{max-width:1180px;margin:0 auto}
+header .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+header h1{margin:0;font-size:26px;display:flex;gap:10px;align-items:center;letter-spacing:-.01em}
+header p{margin:6px 0 0;color:#c0ced8;max-width:68ch}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pill{border:1px solid #2b3d4a;border-radius:999px;padding:3px 10px;font-size:12.5px;color:#d0dde6}
+.themebtn{background:transparent;border:1px solid #2b3d4a;color:#d0dde6;border-radius:9px;padding:6px 10px;cursor:pointer;font:inherit;font-size:13px}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 50px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+h2{font-size:16.5px;margin:0 0 10px}h3{font-size:12px;margin:14px 0 8px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.mute{color:var(--mute);font-size:13.5px}
+.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+button.btn{border:1px solid var(--acc);background:var(--acc);color:#fff;padding:8px 14px;border-radius:9px;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+button.ghost{background:transparent;color:var(--acc)}
+select{font:inherit;font-size:14px;padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)}
+.clock{font-family:var(--mono);font-size:20px;font-weight:600}
+.speed{display:flex;gap:4px}.speed button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:5px 9px;font:inherit;font-size:13px;cursor:pointer}
+.speed button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fleet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+@media(max-width:900px){.fleet{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.fleet{grid-template-columns:1fr}}
+.unit{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;position:relative}
+.unit.sel{box-shadow:0 0 0 2px var(--acc)}
+.unit.warn{border-color:var(--warn)}.unit.crit{border-color:var(--crit);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 3px var(--critbg)}}
+.unit .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.unit .name{font-weight:600;font-size:14px}
+.unit .temp{font-family:var(--mono);font-size:30px;font-weight:600;line-height:1.1}
+.unit canvas{width:100%;height:46px;display:block;margin-top:6px}
+.chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
+.c-ok{color:var(--ok);background:var(--okbg)}.c-warn{color:var(--warn);background:var(--warnbg)}.c-crit{color:var(--crit);background:var(--critbg)}
+.small{font-size:12.5px;color:var(--mute);font-family:var(--mono)}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;align-items:start}@media(max-width:900px){.grid{grid-template-columns:1fr}}
+#detail{width:100%;height:240px;display:block}
+.feed{display:flex;flex-direction:column;gap:6px;max-height:420px;overflow:auto}
+.ev{border-left:3px solid var(--c);background:var(--bgc);border-radius:0 8px 8px 0;padding:7px 10px;font-size:13.5px}
+.ev b{font-size:12px}
+.inject{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:20px 0 14px;overflow-x:auto}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 14px;font:inherit;font-weight:600;color:var(--mute);cursor:pointer;white-space:nowrap}
+.tabs button.on{color:var(--ink);border-color:var(--acc)}
+.panel{display:none}.panel.on{display:block}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
+td.num,th.num{text-align:right;font-family:var(--mono)}
+.tablewrap{overflow-x:auto}
+#hist{width:100%;height:300px;display:block}
+.parts td:last-child{font-family:var(--mono);text-align:right}
+.arch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}@media(max-width:800px){.arch{grid-template-columns:1fr 1fr}}
+.arch div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px}
+.arch b{display:block;color:var(--acc);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+footer{max-width:1180px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top">
+    <div>
+      <h1><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#58c4f0" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M4.9 6l14.2 12M19.1 6L4.9 18M9 4l3 2 3-2M9 20l3-2 3 2"/></svg>FrostGuard</h1>
+      <p>A $10 sensor on every fridge and freezer. It warns before food goes unsafe, spots failing equipment days before it breaks, keeps alarming with no internet, and writes the food-safety log for you.</p>
+    </div>
+    <button class="themebtn" id="theme" aria-label="Toggle light or dark theme">◐ Theme</button>
+  </div>
+  <div class="pills"><span class="pill" id="sitePill"></span><span class="pill">6 simulated ESP32 devices · physics digital twin</span><span class="pill">Same detector code as the firmware (tested identical)</span></div>
+</div></header>
+
+<main>
+  <section class="card">
+    <div class="bar">
+      <button class="btn" id="play">⏸ Pause</button>
+      <span class="clock" id="clock">Day 0 · 00:00</span>
+      <div class="speed" id="speed"></div>
+      <span class="mute" id="speedNote"></span>
+    </div>
+    <div class="inject">
+      <select id="injUnit" aria-label="Unit"></select>
+      <select id="injFault" aria-label="Problem to cause">
+        <option value="door">Prop the door open (60 min)</option>
+        <option value="power">Power cut (3 h)</option>
+        <option value="comp">Compressor fails (warning signs first)</option>
+        <option value="leak">Refrigerant leak (fast: 2 days)</option>
+        <option value="drift">Probe drifts out of calibration</option>
+      </select>
+      <button class="btn ghost" id="inject">Cause this problem</button>
+      <button class="btn ghost" id="clear">Fix everything</button>
+    </div>
+    <p class="mute" style="margin:8px 0 0">Every unit is a physics model: heat leaks in, the compressor pulls it out, and the thermostat cycles. Cause a problem and watch the same detectors that run on the device react in real time.</p>
+  </section>
+
+  <section class="fleet" id="fleet"></section>
+
+  <section class="grid">
+    <div class="card">
+      <div class="bar" style="justify-content:space-between"><h2 style="margin:0" id="detTitle">Detail</h2><span class="small" id="detInfo"></span></div>
+      <canvas id="detail" role="img" aria-label="Temperature over the last 12 hours"></canvas>
+      <div class="small">Line: temperature · red dashed: food-safety limit · blue band: compressor running · yellow ticks: door open</div>
+    </div>
+    <div class="card">
+      <h2>Alerts (what staff get by SMS)</h2>
+      <div class="feed" id="feed"><p class="mute">All quiet. Cause a problem above to see the alerts.</p></div>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button class="on" data-tab="predict">Predicting failures</button>
+    <button data-tab="log">Food-safety log</button>
+    <button data-tab="results">How well it works</button>
+    <button data-tab="hw">Hardware &amp; architecture</button>
+  </nav>
+
+  <section class="panel on" id="p-predict"><div class="card">
+    <h2>30 days at the bakery: who's going to break?</h2>
+    <p class="mute" id="histNote"></p>
+    <canvas id="hist" role="img" aria-label="Daily failure risk for each unit over 30 days"></canvas>
+    <div class="small" id="histLegend"></div>
+    <div class="tablewrap" style="margin-top:12px"><table id="histTable"></table></div>
+  </div></section>
+
+  <section class="panel" id="p-log"><div class="card">
+    <div class="bar" style="justify-content:space-between"><h2 style="margin:0">Temperature log for the health inspector</h2><button class="btn ghost" id="dlLog">Download CSV</button></div>
+    <p class="mute">Written automatically from the live stream: the twice-daily checks inspectors expect, min/max, minutes above the limit and every problem with its time. Staff only fill in the corrective action.</p>
+    <div class="tablewrap"><table id="logTable"></table></div>
+  </div></section>
+
+  <section class="panel" id="p-results"><div class="card" id="results"></div></section>
+
+  <section class="panel" id="p-hw"><div class="card">
+    <h2>What's on each fridge (about $40)</h2>
+    <div class="tablewrap"><table class="parts">
+      <tr><th>Part</th><th>Job</th><th>~CAD</th></tr>
+      <tr><td>ESP32 DevKit</td><td>Wi-Fi microcontroller running the MicroPython firmware</td><td>$10</td></tr>
+      <tr><td>2 × DS18B20 waterproof probe + 4.7 kΩ resistor</td><td>Inside temperature + room temperature (for the time-to-danger physics)</td><td>$8</td></tr>
+      <tr><td>Magnetic reed switch</td><td>Door open / closed</td><td>$3</td></tr>
+      <tr><td>SCT-013 current clamp (non-invasive)</td><td>Compressor current: running, short-cycling, working harder</td><td>$12</td></tr>
+      <tr><td>Small LiPo + charger, buzzer, LED</td><td>Keeps logging and alarming through a power cut</td><td>$8</td></tr>
+    </table></div>
+    <p class="mute">No wiring into the fridge itself: the clamp goes around one wire of the power cord at a junction box, done by an electrician. The firmware also runs in the Wokwi ESP32 simulator (<code>firmware/diagram.json</code>).</p>
+    <h3>Architecture</h3>
+    <div class="arch">
+      <div><b>1 · Device</b>MicroPython: read every 30 s, run detectors on-chip, buzzer alarm with no internet, flash buffer, OTA updates with SHA-256 check, watchdog.</div>
+      <div><b>2 · MQTT</b>Telemetry, events and daily health on <code>frostguard/&lt;site&gt;/&lt;unit&gt;/…</code>; commands back (silence, OTA). Store-and-forward when offline.</div>
+      <div><b>3 · Cloud</b>Ingest → SQLite / TimescaleDB, nightly gradient-boosting failure model, SMS/email alerts (Twilio/SMTP), HACCP log.</div>
+      <div><b>4 · Digital twin</b>Thermal physics + faults generate training data and power this demo, so everything is tested without hardware.</div>
+    </div>
+  </div></section>
+</main>
+
+<footer>
+  <p>Built by <b>Nilan Beigi</b> · MicroPython (ESP32) · MQTT · Python · scikit-learn · physics simulation · <a href="https://github.com/nilanbeigibeigi/Nilan-Portfolio/tree/main/frostguard" target="_blank" rel="noopener">Source code</a> · <a href="https://nilanbeigibeigi.github.io/Nilan-Portfolio/" target="_blank" rel="noopener">Portfolio</a></p>
+  <p>The bakery and all data are fictional. Food-safety thresholds follow the common 4°C / 2-hour guidance; always follow your local health authority.</p>
+</footer>
+
+<script src="web/twin.js"></script>
+<script src="web/detect.js"></script>
+<script src="web/app.js"></script>
+</body>
+</html>

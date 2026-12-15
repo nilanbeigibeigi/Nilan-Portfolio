@@ -1,0 +1,87 @@
+{
+ "rows": {
+  "train": 10915,
+  "valid": 4671,
+  "test_fleet": 9529
+ },
+ "positives_train": 557,
+ "edge_logistic": {
+  "threshold": 0.59,
+  "valid": {
+   "failures": 39,
+   "caught": 37,
+   "catch_rate": 0.949,
+   "median_lead_days": 4.0,
+   "false_alarms_per_unit_month": 0.222,
+   "degrading_units_flagged_early": 0.938
+  },
+  "test_fleet": {
+   "failures": 78,
+   "caught": 69,
+   "catch_rate": 0.885,
+   "median_lead_days": 3.0,
+   "false_alarms_per_unit_month": 0.239,
+   "degrading_units_flagged_early": 0.879
+  },
+  "test_pr_auc": 0.289,
+  "test_roc_auc": 0.768,
+  "test_caught_by_fault": {
+   "compressor_failure": "22/28",
+   "condenser_fouling": "20/22",
+   "refrigerant_leak": "27/28"
+  }
+ },
+ "cloud_gbm": {
+  "threshold": 0.57,
+  "valid": {
+   "failures": 39,
+   "caught": 38,
+   "catch_rate": 0.974,
+   "median_lead_days": 5.0,
+   "false_alarms_per_unit_month": 0.25,
+   "degrading_units_flagged_early": 0.875
+  },
+  "test_fleet": {
+   "failures": 78,
+   "caught": 76,
+   "catch_rate": 0.974,
+   "median_lead_days": 4.0,
+   "false_alarms_per_unit_month": 0.243,
+   "degrading_units_flagged_early": 0.97
+  },
+  "test_pr_auc": 0.478,
+  "test_roc_auc": 0.789,
+  "test_caught_by_fault": {
+   "compressor_failure": "26/28",
+   "condenser_fouling": "22/22",
+   "refrigerant_leak": "28/28"
+  }
+ },
+ "rule_night_duty_+30pct": {
+  "threshold": 0.5,
+  "valid": {
+   "failures": 39,
+   "caught": 31,
+   "catch_rate": 0.795,
+   "median_lead_days": 2.0,
+   "false_alarms_per_unit_month": 0.021,
+   "degrading_units_flagged_early": 0.438
+  },
+  "test_fleet": {
+   "failures": 78,
+   "caught": 41,
+   "catch_rate": 0.526,
+   "median_lead_days": 3.0,
+   "false_alarms_per_unit_month": 0.02,
+   "degrading_units_flagged_early": 0.455
+  },
+  "test_pr_auc": 0.159,
+  "test_roc_auc": 0.621,
+  "test_caught_by_fault": {
+   "compressor_failure": "0/28",
+   "condenser_fouling": "17/22",
+   "refrigerant_leak": "24/28"
+  }
+ },
+ "edge_export_max_diff": 6.793918362890672e-06
+}

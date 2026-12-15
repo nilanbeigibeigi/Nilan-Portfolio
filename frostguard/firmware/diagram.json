@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "author": "Nilan Beigi",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": { "env": "micropython-20231227-v1.22.0" } },
+    { "type": "wokwi-ds18b20", "id": "probe", "top": -110, "left": 150, "attrs": {} },
+    { "type": "wokwi-ds18b20", "id": "ambient", "top": -110, "left": 230, "attrs": {} },
+    { "type": "wokwi-resistor", "id": "r1", "top": -40, "left": 150, "attrs": { "value": "4700" } },
+    { "type": "wokwi-slide-switch", "id": "door", "top": 140, "left": 180, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "ct", "top": 120, "left": -150, "attrs": {} },
+    { "type": "wokwi-slide-switch", "id": "mains", "top": 200, "left": 180, "attrs": { "value": "1" } },
+    { "type": "wokwi-buzzer", "id": "bz", "top": -120, "left": -120, "attrs": {} },
+    { "type": "wokwi-led", "id": "led", "top": -120, "left": -40, "attrs": { "color": "red" } }
+  ],
+  "connections": [
+    [ "probe:DQ", "esp:4", "green", [] ], [ "ambient:DQ", "esp:4", "green", [] ],
+    [ "probe:VCC", "esp:3V3", "red", [] ], [ "ambient:VCC", "esp:3V3", "red", [] ],
+    [ "probe:GND", "esp:GND.1", "black", [] ], [ "ambient:GND", "esp:GND.1", "black", [] ],
+    [ "r1:1", "esp:4", "green", [] ], [ "r1:2", "esp:3V3", "red", [] ],
+    [ "door:2", "esp:13", "blue", [] ], [ "door:1", "esp:GND.2", "black", [] ],
+    [ "ct:SIG", "esp:34", "orange", [] ], [ "ct:VCC", "esp:3V3", "red", [] ], [ "ct:GND", "esp:GND.2", "black", [] ],
+    [ "mains:2", "esp:35", "purple", [] ], [ "mains:1", "esp:3V3", "red", [] ],
+    [ "bz:1", "esp:25", "yellow", [] ], [ "bz:2", "esp:GND.1", "black", [] ],
+    [ "led:A", "esp:2", "red", [] ], [ "led:C", "esp:GND.1", "black", [] ]
+  ]
+}

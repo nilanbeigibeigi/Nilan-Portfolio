@@ -1,0 +1,1 @@
+{"features": ["duty_ratio", "night_duty_ratio", "current_ratio", "run_len_ratio", "starts_ratio", "p95_margin"], "weights": [26.516379, -8.784214, -2.281117, -0.056925, 5.725029, -0.002699], "bias": -22.123431, "threshold": 0.59, "note": "p = 1 / (1 + exp(-(bias + sum(w_i * x_i)))) on raw (unscaled) relative features"}
