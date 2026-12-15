@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ShieldDesk · Security triage for small businesses</title>
+<meta name="description" content="ShieldDesk reads a week of sign-in, email, endpoint, DNS and network logs, groups the alerts into real incidents and explains each one in plain English with a do-this-now checklist. Runs fully in your browser." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#f5f7f8;--card:#fff;--line:#e2e7eb;--ink:#14212b;--mute:#5d6b77;--acc:#0e7c86;--accbg:#e3f3f4;
+  --crit:#b42318;--critbg:#fdecea;--high:#c2410c;--highbg:#fff1e6;--med:#946200;--medbg:#fff7dd;--low:#3f6212;--lowbg:#eef7e2;--hdr:#0f1c24;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1419;--card:#141e25;--line:#24323c;--ink:#e6edf1;--mute:#93a3ae;--acc:#3cc2cc;--accbg:#123238;
+  --crit:#ff8a80;--critbg:#3a1714;--high:#ffab70;--highbg:#3a2210;--med:#f2c94c;--medbg:#332a0d;--low:#a3d977;--lowbg:#1d2d12;--hdr:#091015}}
+:root[data-theme="dark"]{--bg:#0d1419;--card:#141e25;--line:#24323c;--ink:#e6edf1;--mute:#93a3ae;--acc:#3cc2cc;--accbg:#123238;
+  --crit:#ff8a80;--critbg:#3a1714;--high:#ffab70;--highbg:#3a2210;--med:#f2c94c;--medbg:#332a0d;--low:#a3d977;--lowbg:#1d2d12;--hdr:#091015}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:15px}
+a{color:var(--acc)}
+header{background:var(--hdr);color:#fff;padding:26px 16px 22px}
+.wrap{max-width:1120px;margin:0 auto}
+header .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font-size:26px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+header p{margin:6px 0 0;color:#b9c8d1;max-width:62ch}
+.pill{display:inline-block;border:1px solid #2e4250;border-radius:999px;padding:3px 10px;font-size:12.5px;color:#cfe0e8;margin-top:12px}
+.themebtn{background:transparent;border:1px solid #2e4250;color:#cfe0e8;border-radius:9px;padding:6px 10px;cursor:pointer;font:inherit;font-size:13px}
+main{max-width:1120px;margin:0 auto;padding:18px 16px 50px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.grid{display:grid;gap:16px}
+.brief{grid-template-columns:1.5fr 1fr}
+@media(max-width:820px){.brief{grid-template-columns:1fr}}
+h2{font-size:17px;margin:0 0 10px}h3{font-size:14px;margin:16px 0 8px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.mute{color:var(--mute);font-size:13.5px}
+.counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 4px}
+.count{border-radius:10px;padding:10px 12px;min-width:0}
+@media(max-width:480px){.count{padding:8px}.count b{font-size:19px}.count span{font-size:10.5px}}
+.nexts{margin:0;padding:4px 12px 8px 32px;font-size:14px;background:var(--critbg);border-radius:0 0 8px 8px;border-left:3px solid var(--crit)}.nexts li{margin:5px 0}
+.count b{display:block;font-size:22px;line-height:1.1}
+.count span{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.critical{color:var(--crit);background:var(--critbg)}.high{color:var(--high);background:var(--highbg)}.medium{color:var(--med);background:var(--medbg)}.low{color:var(--low);background:var(--lowbg)}
+.dofirst{margin-top:12px;border-left:3px solid var(--crit);padding:8px 12px 2px;background:var(--critbg);border-radius:0 8px 0 0;font-size:14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.stat b{font-size:20px;display:block;font-family:var(--mono)}.stat span{font-size:12.5px;color:var(--mute)}
+#chart{width:100%;height:110px;margin-top:6px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:22px 0 16px;overflow-x:auto}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 14px;font:inherit;font-weight:600;color:var(--mute);cursor:pointer;white-space:nowrap}
+.tabs button.on{color:var(--ink);border-color:var(--acc)}
+.panel{display:none}.panel.on{display:block}
+.inc-layout{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+@media(max-width:860px){.inc-layout{grid-template-columns:1fr}}
+.inc{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;cursor:pointer;font:inherit;color:inherit}
+.inc:hover{border-color:var(--acc)}.inc.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--accbg)}
+.inc .t{font-weight:600;font-size:14.5px;margin:4px 0}
+.chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.chip.plain{background:var(--accbg);color:var(--acc);text-transform:none;letter-spacing:0;font-weight:600}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.score{font-family:var(--mono);font-size:12.5px;color:var(--mute)}
+.stages{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0 2px}
+.stage{font-size:12px;padding:4px 9px;border-radius:7px;border:1px solid var(--line);color:var(--mute)}
+.stage.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+ol.story{margin:6px 0;padding-left:20px}ol.story li{margin:5px 0}
+.steps label{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border:1px solid var(--line);border-radius:9px;margin-bottom:6px;cursor:pointer}
+.steps input{margin-top:3px;accent-color:var(--acc)}
+.steps label.done span.txt{text-decoration:line-through;color:var(--mute)}
+.when{font-size:11px;font-weight:700;text-transform:uppercase;border-radius:5px;padding:1px 6px;white-space:nowrap}
+.when.now{background:var(--critbg);color:var(--crit)}.when.check{background:var(--medbg);color:var(--med)}.when.soon{background:var(--accbg);color:var(--acc)}
+details.alert{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+details.alert summary{cursor:pointer;font-weight:600;font-size:14px;list-style:none}
+details.alert summary::-webkit-details-marker{display:none}
+details.alert summary::before{content:'▸ ';color:var(--mute)}details.alert[open] summary::before{content:'▾ '}
+details.alert ul{margin:8px 0 6px;padding-left:18px;font-size:13.5px}details.alert li{margin:3px 0;word-break:break-word}
+.mitre a{font-family:var(--mono);font-size:12px;text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-right:4px;display:inline-block;margin-top:4px}
+.benign{background:var(--medbg);color:var(--med);border-radius:10px;padding:10px 12px;font-size:14px;margin:10px 0}
+button.btn{border:1px solid var(--acc);background:var(--acc);color:#fff;padding:8px 13px;border-radius:9px;font:inherit;font-weight:600;font-size:13.5px;cursor:pointer}
+button.ghost{background:transparent;color:var(--acc)}
+textarea,select,input[type=search]{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)}
+textarea{width:100%;min-height:210px;font-family:var(--mono);font-size:12.5px}
+.gauge{display:flex;align-items:center;gap:16px;margin:8px 0 12px}
+.gauge .num{font-family:var(--mono);font-size:40px;font-weight:600;line-height:1}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;flex:1}.bar div{height:100%}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
+td.mono{font-family:var(--mono);font-size:12px;white-space:nowrap}
+.tablewrap{overflow-x:auto;max-height:520px;overflow-y:auto;border:1px solid var(--line);border-radius:10px}
+.reviewed li{margin:6px 0;font-size:13.5px}
+.how p{max-width:72ch}
+.pipeline{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}
+.pipeline div{flex:1;min-width:150px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px}
+.pipeline b{display:block;color:var(--acc);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+footer{max-width:1120px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:13px}
+.hidden{display:none}
+@media print{header,.tabs,#incList,footer,.noprint,#briefRow{display:none!important}.inc-layout{display:block}body{background:#fff;color:#000}.card{border:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top">
+    <div>
+      <h1><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3cc2cc" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke-linecap="round"/></svg>ShieldDesk</h1>
+      <p>Security triage for small businesses. It reads a week of logs, groups the alerts into real incidents and tells you, in plain English, what happened and what to do first.</p>
+    </div>
+    <button class="themebtn" id="theme" aria-label="Toggle light or dark theme">◐ Theme</button>
+  </div>
+  <span class="pill" id="companyPill"></span>
+</div></header>
+
+<main>
+  <section class="grid brief" id="briefRow">
+    <div class="card">
+      <h2>This week, in plain English</h2>
+      <p id="briefText" style="margin:0"></p>
+      <div class="counts" id="counts"></div>
+      <div class="dofirst" id="doFirst"></div>
+      <ol class="nexts" id="nexts"></ol>
+    </div>
+    <div class="card">
+      <h2>What ShieldDesk looked at</h2>
+      <div class="stats" id="stats"></div>
+      <svg id="chart" role="img" aria-label="Events per hour across the week with incident markers"></svg>
+      <div class="mute" id="chartNote"></div>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button class="on" data-tab="incidents">Incidents</button>
+    <button data-tab="phish">Phish check</button>
+    <button data-tab="logs">Raw logs</button>
+    <button data-tab="how">How it works</button>
+  </nav>
+
+  <section class="panel on" id="p-incidents">
+    <div class="inc-layout">
+      <div id="incList"></div>
+      <div class="card" id="incDetail"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="p-phish">
+    <div class="grid brief">
+      <div class="card">
+        <h2>Is this email safe?</h2>
+        <p class="mute">Paste a suspicious email with its headers (in Outlook: File → Properties, or "View message source"). It is checked here in your browser. Nothing is sent anywhere.</p>
+        <div class="row" id="phishSamples" style="margin-bottom:8px"></div>
+        <textarea id="phishIn" spellcheck="false" placeholder="From: ...&#10;Reply-To: ...&#10;Subject: ...&#10;&#10;Body..."></textarea>
+        <div class="row" style="margin-top:8px"><button class="btn" id="phishGo">Check this email</button><span class="mute">Uses the trusted domains and staff names of the demo company.</span></div>
+      </div>
+      <div class="card" id="phishOut"><h2>Result</h2><p class="mute">Pick a sample or paste an email, then press "Check this email".</p></div>
+    </div>
+  </section>
+
+  <section class="panel" id="p-logs">
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <h2 style="margin:0">Raw logs</h2>
+        <div class="row">
+          <select id="logType"><option value="">All types</option><option>auth</option><option>email</option><option>url_click</option><option>mailbox_rule</option><option>process</option><option>dns</option><option>net</option></select>
+          <input type="search" id="logQ" placeholder="Search user, host, IP, domain…" />
+          <button class="btn ghost" id="dl">Download JSON</button>
+          <label class="btn ghost" style="display:inline-block;border:1px solid var(--acc);border-radius:9px;padding:7px 12px;font-weight:600;font-size:13.5px;color:var(--acc);cursor:pointer">Load your own JSON<input type="file" id="up" accept=".json,application/json" class="hidden" /></label>
+        </div>
+      </div>
+      <p class="mute" id="logCount"></p>
+      <div class="tablewrap"><table id="logTable"><thead><tr><th>Time</th><th>Type</th><th>Who / where</th><th>Details</th></tr></thead><tbody></tbody></table></div>
+      <p class="mute">Your own file must be a JSON array of events in the same shape as the download (fields: type, ts, user, host, ip, …). It stays in this tab.</p>
+    </div>
+  </section>
+
+  <section class="panel how" id="p-how">
+    <div class="card">
+      <h2>How ShieldDesk works</h2>
+      <p>Small businesses get hit by the same handful of attacks: stolen passwords, MFA prompt spam, fake invoices and booby-trapped documents. They rarely have a security team to read the alerts. ShieldDesk does the first pass that an analyst would do, and explains every decision.</p>
+      <div class="pipeline">
+        <div><b>1 · Collect</b>Sign-ins, email, link clicks, inbox rules, processes, DNS lookups and uploads.</div>
+        <div><b>2 · Detect</b>12 rules, each with evidence and a MITRE ATT&amp;CK technique.</div>
+        <div><b>3 · Correlate</b>Alerts that share a person, laptop or IP within 48 h become one incident.</div>
+        <div><b>4 · Explain</b>A plain-English story, a severity score and a do-this-now checklist.</div>
+      </div>
+      <div class="tablewrap" style="max-height:none"><table>
+        <thead><tr><th>Detection</th><th>How it decides</th><th>ATT&amp;CK</th></tr></thead>
+        <tbody>
+          <tr><td>Phishing and look-alike senders</td><td>Look-alike domains (letter swaps like l→I, rn→m, edit distance ≤ 2), borrowed brand names, staff names on outside addresses, reply-to mismatch, DMARC/SPF failures, links whose text and target differ, risky attachments, pressure and secrecy language. Each signal adds points you can see.</td><td class="mono">T1566 · T1656</td></tr>
+          <tr><td>Password spray / guessing</td><td>One IP failing on 6+ different accounts within 30 min, or 10+ failures on one account in 10 min.</td><td class="mono">T1110</td></tr>
+          <tr><td>Attacker sign-in succeeded</td><td>A successful sign-in from an IP that was spraying.</td><td class="mono">T1078</td></tr>
+          <tr><td>MFA fatigue</td><td>5+ denied MFA prompts in 20 min, especially if one is then approved.</td><td class="mono">T1621</td></tr>
+          <tr><td>Impossible travel</td><td>Two sign-ins more than 500 km apart at a speed above 900 km/h. Flagged "maybe innocent" unless one IP is already known-bad.</td><td class="mono">T1078</td></tr>
+          <tr><td>Hidden inbox rules</td><td>Rules that forward to outside addresses or delete, mark read or move mail out of sight.</td><td class="mono">T1114.003 · T1564.008</td></tr>
+          <tr><td>Office → shell</td><td>Word/Excel/Outlook starting PowerShell or cmd. Base64 commands are decoded and shown.</td><td class="mono">T1204 · T1059.001 · T1027</td></tr>
+          <tr><td>Beaconing</td><td>10+ lookups of one domain at near-constant intervals (coefficient of variation &lt; 0.15). Random-looking names (Shannon entropy &gt; 3.2) score higher. Allowlisted services like Windows time sync are reviewed, not flagged.</td><td class="mono">T1071.004 · T1568.002</td></tr>
+          <tr><td>Unusual upload</td><td>Daily upload volume vs. the laptop's own baseline with a robust z-score (median and MAD) above 6 and over 500 MB. Off-hours and personal file-sharing raise the score.</td><td class="mono">T1567.002</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Severity</h3>
+      <p>Each incident takes the score of its worst alert, plus 4 points for every extra kind of evidence (a chain of different signals is stronger than one). 80+ is critical, 60+ high, 40+ medium.</p>
+      <h3>Honest limits</h3>
+      <p>This is a rule-based triage layer, not a replacement for endpoint protection (EDR) or a full SIEM. Rules are explainable on purpose: an owner should be able to see why a decision was made. The demo data is synthetic. "Harbourline Supply Co.", its staff, domains (.example) and IPs (documentation ranges) are all invented.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><b>Privacy:</b> everything runs in this browser tab. Logs and emails you paste or load are never uploaded.</p>
+  <p>Built by <b>Nilan Beigi</b> · Vanilla JavaScript · No libraries · <a href="https://github.com/nilanbeigibeigi/Nilan-Portfolio/tree/main/shielddesk" target="_blank" rel="noopener">Source code</a> · <a href="https://nilanbeigibeigi.github.io/Nilan-Portfolio/" target="_blank" rel="noopener">Portfolio</a></p>
+</footer>
+
+<script src="engine.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
