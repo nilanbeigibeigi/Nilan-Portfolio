@@ -1,0 +1,540 @@
+{
+ "fx": {
+  "USD": 1.4428,
+  "EUR": 1.5506,
+  "INR": 0.01565,
+  "TRY": 0.0282,
+  "CNY": 0.2155,
+  "CAD": 1
+ },
+ "presets": [
+  {
+   "key": "today",
+   "label": "Today",
+   "sc": {}
+  },
+  {
+   "key": "us25",
+   "label": "25% counter-tariff on US goods",
+   "sc": {
+    "surtax": {
+     "US": 25
+    }
+   }
+  },
+  {
+   "key": "cad7",
+   "label": "CAD falls 7%",
+   "sc": {
+    "fxShockPct": 7
+   }
+  },
+  {
+   "key": "freight",
+   "label": "Port disruption: freight +35%",
+   "sc": {
+    "freightPct": 35
+   }
+  },
+  {
+   "key": "india",
+   "label": "India–Canada deal: 0% duty on Indian goods",
+   "sc": {
+    "indiaDeal": true
+   }
+  },
+  {
+   "key": "worst",
+   "label": "Bad year: US 25% + CAD −7% + freight +35%",
+   "sc": {
+    "surtax": {
+     "US": 25
+    },
+    "fxShockPct": 7,
+    "freightPct": 35
+   }
+  }
+ ],
+ "golden": {
+  "today": [
+   {
+    "sku": "PIS-400",
+    "total": 7.6,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "ALM-500",
+    "total": 6.55,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "RIC-4K5",
+    "total": 10.76,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "SAF-2G",
+    "total": 9.46,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "TEA-500",
+    "total": 5.34,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "OIL-1L",
+    "total": 10.13,
+    "status": "healthy",
+    "switch": "OIL-ES"
+   },
+   {
+    "sku": "TOM-796",
+    "total": 2.28,
+    "status": "thin",
+    "switch": null
+   },
+   {
+    "sku": "DAT-1K",
+    "total": 10.72,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "HON-500",
+    "total": 5.49,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "PMO-500",
+    "total": 3.65,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "LOK-350",
+    "total": 3.98,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "CAS-400",
+    "total": 6.21,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "JUI-1L",
+    "total": 2.42,
+    "status": "healthy",
+    "switch": null
+   }
+  ],
+  "us25": [
+   {
+    "sku": "PIS-400",
+    "total": 9.44,
+    "status": "watch",
+    "switch": null
+   },
+   {
+    "sku": "ALM-500",
+    "total": 8.12,
+    "status": "watch",
+    "switch": "ALM-ES"
+   },
+   {
+    "sku": "RIC-4K5",
+    "total": 10.76,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "SAF-2G",
+    "total": 9.46,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "TEA-500",
+    "total": 5.34,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "OIL-1L",
+    "total": 10.13,
+    "status": "healthy",
+    "switch": "OIL-ES"
+   },
+   {
+    "sku": "TOM-796",
+    "total": 2.79,
+    "status": "thin",
+    "switch": null
+   },
+   {
+    "sku": "DAT-1K",
+    "total": 13.28,
+    "status": "thin",
+    "switch": null
+   },
+   {
+    "sku": "HON-500",
+    "total": 6.79,
+    "status": "watch",
+    "switch": "HON-CA"
+   },
+   {
+    "sku": "PMO-500",
+    "total": 3.65,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "LOK-350",
+    "total": 3.98,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "CAS-400",
+    "total": 6.21,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "JUI-1L",
+    "total": 2.94,
+    "status": "watch",
+    "switch": null
+   }
+  ],
+  "cad7": [
+   {
+    "sku": "PIS-400",
+    "total": 8.12,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "ALM-500",
+    "total": 6.99,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "RIC-4K5",
+    "total": 11.41,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "SAF-2G",
+    "total": 10.1,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "TEA-500",
+    "total": 5.67,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "OIL-1L",
+    "total": 10.76,
+    "status": "healthy",
+    "switch": "OIL-ES"
+   },
+   {
+    "sku": "TOM-796",
+    "total": 2.42,
+    "status": "thin",
+    "switch": null
+   },
+   {
+    "sku": "DAT-1K",
+    "total": 11.44,
+    "status": "watch",
+    "switch": null
+   },
+   {
+    "sku": "HON-500",
+    "total": 5.85,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "PMO-500",
+    "total": 3.84,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "LOK-350",
+    "total": 4.22,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "CAS-400",
+    "total": 6.6,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "JUI-1L",
+    "total": 2.57,
+    "status": "healthy",
+    "switch": null
+   }
+  ],
+  "freight": [
+   {
+    "sku": "PIS-400",
+    "total": 7.65,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "ALM-500",
+    "total": 6.61,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "RIC-4K5",
+    "total": 11.27,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "SAF-2G",
+    "total": 9.52,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "TEA-500",
+    "total": 5.55,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "OIL-1L",
+    "total": 10.49,
+    "status": "healthy",
+    "switch": "OIL-ES"
+   },
+   {
+    "sku": "TOM-796",
+    "total": 2.37,
+    "status": "thin",
+    "switch": null
+   },
+   {
+    "sku": "DAT-1K",
+    "total": 10.85,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "HON-500",
+    "total": 5.56,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "PMO-500",
+    "total": 3.94,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "LOK-350",
+    "total": 4.15,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "CAS-400",
+    "total": 6.45,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "JUI-1L",
+    "total": 2.53,
+    "status": "healthy",
+    "switch": null
+   }
+  ],
+  "india": [
+   {
+    "sku": "PIS-400",
+    "total": 7.6,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "ALM-500",
+    "total": 6.55,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "RIC-4K5",
+    "total": 10.76,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "SAF-2G",
+    "total": 9.46,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "TEA-500",
+    "total": 5.34,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "OIL-1L",
+    "total": 10.13,
+    "status": "healthy",
+    "switch": "OIL-ES"
+   },
+   {
+    "sku": "TOM-796",
+    "total": 2.28,
+    "status": "thin",
+    "switch": null
+   },
+   {
+    "sku": "DAT-1K",
+    "total": 10.72,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "HON-500",
+    "total": 5.49,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "PMO-500",
+    "total": 3.65,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "LOK-350",
+    "total": 3.98,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "CAS-400",
+    "total": 6.21,
+    "status": "healthy",
+    "switch": "CAS-IN"
+   },
+   {
+    "sku": "JUI-1L",
+    "total": 2.42,
+    "status": "healthy",
+    "switch": null
+   }
+  ],
+  "worst": [
+   {
+    "sku": "PIS-400",
+    "total": 10.14,
+    "status": "thin",
+    "switch": null
+   },
+   {
+    "sku": "ALM-500",
+    "total": 8.73,
+    "status": "thin",
+    "switch": "ALM-ES"
+   },
+   {
+    "sku": "RIC-4K5",
+    "total": 11.92,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "SAF-2G",
+    "total": 10.17,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "TEA-500",
+    "total": 5.88,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "OIL-1L",
+    "total": 11.12,
+    "status": "healthy",
+    "switch": "OIL-ES"
+   },
+   {
+    "sku": "TOM-796",
+    "total": 3.05,
+    "status": "losing",
+    "switch": "TOM-IT"
+   },
+   {
+    "sku": "DAT-1K",
+    "total": 14.31,
+    "status": "thin",
+    "switch": null
+   },
+   {
+    "sku": "HON-500",
+    "total": 7.32,
+    "status": "thin",
+    "switch": "HON-CA"
+   },
+   {
+    "sku": "PMO-500",
+    "total": 4.13,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "LOK-350",
+    "total": 4.39,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "CAS-400",
+    "total": 6.83,
+    "status": "healthy",
+    "switch": null
+   },
+   {
+    "sku": "JUI-1L",
+    "total": 3.23,
+    "status": "thin",
+    "switch": null
+   }
+  ]
+ }
+}

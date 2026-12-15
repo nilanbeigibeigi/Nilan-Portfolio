@@ -1,0 +1,19 @@
+name: tariffpilot
+version: "1.0.0"
+config-version: 2
+profile: tariffpilot
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+models:
+  tariffpilot:
+    staging: { +materialized: view }
+    marts: { +materialized: table }
+seeds:
+  tariffpilot:
+    products: { +column_types: { sku: varchar, hs: varchar } }
+    offers: { +column_types: { sku: varchar, offer_id: varchar } }
+flags:
+  send_anonymous_usage_stats: false

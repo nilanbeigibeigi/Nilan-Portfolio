@@ -1,0 +1,25 @@
+offer_id,sku,supplier,origin,currency,unit_cost,duty_rate,freight_per_kg,brokerage_per_order,units_per_order,min_order_units,lead_days,route_risk,new_supplier
+PIS-US,PIS-400,Sierra Orchard Nuts,US,USD,5.1,0,0.35,85,1500,500,10,low,false
+PIS-TR,PIS-400,Antep Valley Foods,TR,USD,4.55,0,1.8,85,3000,2400,35,medium,false
+ALM-US,ALM-500,Valley Crest Almonds,US,USD,4.35,0,0.35,85,1500,500,10,low,false
+ALM-ES,ALM-500,Levante Almendras,ES,EUR,3.95,0,1.5,85,2500,500,28,low,false
+RIC-IN,RIC-4K5,Punjab Grain Exports,IN,USD,6.4,0,0.32,85,4000,3000,42,medium,false
+RIC-US,RIC-4K5,Delta Long Grain Mills,US,USD,7.9,0,0.22,85,1500,500,9,low,false
+SAF-ES,SAF-2G,La Mancha Azafrán,ES,EUR,5.9,0,6,85,1000,500,21,low,false
+TEA-IN,TEA-500,Assam Leaf Traders,IN,INR,300,0,1.1,85,2000,500,40,medium,false
+TEA-TR,TEA-500,Rize Tea House,TR,TRY,165,0,1.4,85,2000,500,30,low,true
+OIL-IT,OIL-1L,Puglia Verde,IT,EUR,5.8,0,1.1,85,2000,500,30,low,false
+OIL-ES,OIL-1L,Jaén Oliva,ES,EUR,5.2,0,1.1,85,2000,500,26,low,false
+OIL-US,OIL-1L,Golden State Olive Co.,US,USD,7.4,0,0.35,85,1500,500,8,low,false
+TOM-US,TOM-796,Heartland Canning,US,USD,1.4,0,0.28,85,6000,500,7,low,false
+TOM-IT,TOM-796,San Marzano Valley,IT,EUR,1.02,0,0.55,85,9000,9000,32,low,false
+DAT-US,DAT-1K,Coachella Date Ranch,US,USD,7.1,0,0.35,85,1500,500,10,low,false
+DAT-AE,DAT-1K,Al Noor Dates,AE,USD,6,0,1.3,85,2000,500,34,medium,false
+HON-US,HON-500,Prairie Gold Apiaries,US,USD,3.6,0,0.35,85,1500,500,10,low,false
+HON-CA,HON-500,Fraser Valley Honey Co.,CA,CAD,5.6,0,0.15,0,1500,500,3,low,false
+PMO-TR,PMO-500,Ege Nar Foods,TR,TRY,92,0.06,1.2,85,2000,500,30,low,false
+LOK-TR,LOK-350,Bosphorus Sweets,TR,TRY,110,0.095,1.3,85,1200,500,30,low,false
+CAS-VN,CAS-400,Mekong Kernel Co.,VN,USD,3.8,0,1.6,85,3000,500,45,medium,false
+CAS-IN,CAS-400,Kerala Cashew Works,IN,USD,3.55,0.025,1.5,85,3000,500,40,medium,false
+JUI-US,JUI-1L,Sunbelt Beverages,US,USD,1.45,0,0.28,85,5000,500,7,low,false
+JUI-IN,JUI-1L,Alphonso Gold Exports,IN,USD,0.98,0.085,0.45,85,8000,8000,42,medium,false

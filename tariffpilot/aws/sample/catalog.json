@@ -1,0 +1,527 @@
+{
+ "company": {
+  "name": "Northbeam Pantry Imports Ltd.",
+  "city": "Burnaby, BC",
+  "note": "Fictional specialty-food importer and 3-store retailer",
+  "skus": 13
+ },
+ "products": [
+  {
+   "sku": "PIS-400",
+   "name": "Roasted pistachios 400 g",
+   "category": "Nuts",
+   "hs": "0802.51",
+   "kgPerUnit": 0.42,
+   "shelfPrice": 12.99,
+   "unitsPerYear": 9000,
+   "currentOffer": "PIS-US",
+   "offers": [
+    {
+     "id": "PIS-US",
+     "supplier": "Sierra Orchard Nuts",
+     "origin": "US",
+     "currency": "USD",
+     "unitCost": 5.1,
+     "dutyRate": 0,
+     "freightPerKg": 0.35,
+     "brokeragePerOrder": 85,
+     "unitsPerOrder": 1500,
+     "minOrderUnits": 500,
+     "leadDays": 10,
+     "routeRisk": "low",
+     "treatment": "CUSMA (0%)"
+    },
+    {
+     "id": "PIS-TR",
+     "supplier": "Antep Valley Foods",
+     "origin": "TR",
+     "currency": "USD",
+     "unitCost": 4.55,
+     "dutyRate": 0,
+     "freightPerKg": 1.8,
+     "brokeragePerOrder": 85,
+     "unitsPerOrder": 3000,
+     "minOrderUnits": 2400,
+     "leadDays": 35,
+     "routeRisk": "medium",
+     "treatment": "MFN"
+    }
+   ]
+  },
+  {
+   "sku": "ALM-500",
+   "name": "Almonds 500 g",
+   "category": "Nuts",
+   "hs": "0802.12",
+   "kgPerUnit": 0.52,
+   "shelfPrice": 10.99,
+   "unitsPerYear": 7000,
+   "currentOffer": "ALM-US",
+   "offers": [
+    {
+     "id": "ALM-US",
+     "supplier": "Valley Crest Almonds",
+     "origin": "US",
+     "currency": "USD",
+     "unitCost": 4.35,
+     "dutyRate": 0,
+     "freightPerKg": 0.35,
+     "brokeragePerOrder": 85,
+     "unitsPerOrder": 1500,
+     "minOrderUnits": 500,
+     "leadDays": 10,
+     "routeRisk": "low",
+     "treatment": "CUSMA (0%)"
+    },
+    {
+     "id": "ALM-ES",
+     "supplier": "Levante Almendras",
+     "origin": "ES",
+     "currency": "EUR",
+     "unitCost": 3.95,
+     "dutyRate": 0,
+     "freightPerKg": 1.5,
+     "brokeragePerOrder": 85,
+     "unitsPerOrder": 2500,
+     "minOrderUnits": 500,
+     "leadDays": 28,
+     "routeRisk": "low",
+     "treatment": "MFN"
+    }
+   ]
+  },
+  {
+   "sku": "RIC-4K5",
+   "name": "Basmati rice 4.5 kg",
+   "category": "Grains",
+   "hs": "1006.30",
+   "kgPerUnit": 4.55,
+   "shelfPrice": 17.99,
+   "unitsPerYear": 12000,
+   "currentOffer": "RIC-IN",
+   "offers": [
+    {
+     "id": "RIC-IN",
+     "supplier": "Punjab Grain Exports",
+     "origin": "IN",
+     "currency": "USD",
+     "unitCost": 6.4,
+     "dutyRate": 0,
+     "freightPerKg": 0.32,
+     "brokeragePerOrder": 85,
+     "unitsPerOrder": 4000,
+     "minOrderUnits": 3000,
+     "leadDays": 42,
+     "routeRisk": "medium",
+     "treatment": "MFN"
+    },
+    {
+     "id": "RIC-US",
+     "supplier": "Delta Long Grain Mills",
+     "origin": "US",
+     "currency": "USD",
+     "unitCost": 7.9,
+     "dutyRate": 0,
+     "freightPerKg": 0.22,
+     "brokeragePerOrder": 85,
+     "unitsPerOrder": 1500,
+     "minOrderUnits": 500,
+     "leadDays": 9,
+     "routeRisk": "low",
+     "treatment": "CUSMA (0%)"
+    }
+   ]
+  },
+  {
+   "sku": "SAF-2G",
+   "name": "Saffron 2 g",
+   "category": "Spices",
+   "hs": "0910.20",
+   "kgPerUnit": 0.03,
+   "shelfPrice": 14.99,
+   "unitsPerYear": 3000,
+   "currentOffer": "SAF-ES",
+   "offers": [
+    {
+     "id": "SAF-ES",
+     "supplier": "La Mancha Azafrán",
+     "origin": "ES",
+     "currency": "EUR",
+     "unitCost": 5.9,
+     "dutyRate": 0,
+     "freightPerKg": 6,
+     "brokeragePerOrder": 85,
+     "unitsPerOrder": 1000,
+     "minOrderUnits": 500,
+     "leadDays": 21,
+     "routeRisk": "low",
+     "treatment": "MFN"
+    }
+   ]
+  },
+  {
+   "sku": "TEA-500",
+   "name": "Black tea 500 g",
+   "category": "Tea",
+   "hs": "0902.30",
+   "kgPerUnit": 0.53,
+   "shelfPrice": 9.49,
+   "unitsPerYear": 6000,
+   "currentOffer": "TEA-IN",
+   "offers": [
+    {
+     "id": "TEA-IN",
+     "supplier": "Assam Leaf Traders",
+     "origin": "IN",
+     "currency": "INR",
+     "unitCost": 300,
+     "dutyRate": 0,
+     "freightPerKg": 1.1,
+     "brokeragePerOrder": 85,
+     "unitsPerOrder": 2000,
+     "minOrderUnits": 500,
+     "leadDays": 40,
+     "routeRisk": "medium",
+     "treatment": "MFN"
+    },
+    {
+     "id": "TEA-TR",
+     "supplier": "Rize Tea House",
+     "origin": "TR",
+     "currency": "TRY",
+     "unitCost": 165,
+     "dutyRate": 0,
+     "freightPerKg": 1.4,
+     "brokeragePerOrder": 85,
+     "unitsPerOrder": 2000,
+     "minOrderUnits": 500,
+     "leadDays": 30,
+     "routeRisk": "low",
+     "treatment": "MFN",
+     "newSupplier": true
+    }
+   ]
+  },
+  {
+   "sku": "OIL-1L",
+   "name": "Extra virgin olive oil 1 L",
+   "category": "Oils",
+   "hs": "1509.20",
+   "kgPerUnit": 0.95,
+   "shelfPrice": 16.99,
+   "unitsPerYear": 5000,
+   "currentOffer": "OIL-IT",
+   "offers": [
+    {
+     "id": "OIL-IT",
+     "supplier": "Puglia Verde",
+     "origin": "IT",
+     "currency": "EUR",
+     "unitCost": 5.8,
+     "dutyRate": 0,
+     "freightPerKg": 1.1,
+     "brokeragePerOrder": 85,
+     "unitsPerOrder": 2000,
+     "minOrderUnits": 500,
+     "leadDays": 30,
+     "routeRisk": "low",
+     "treatment": "MFN"
+    },
+    {
+     "id": "OIL-ES",
+     "supplier": "Jaén Oliva",
+     "origin": "ES",
+     "currency": "EUR",
+     "unitCost": 5.2,
+     "dutyRate": 0,
+     "freightPerKg": 1.1,
+     "brokeragePerOrder": 85,
+     "unitsPerOrder": 2000,
+     "minOrderUnits": 500,
+     "leadDays": 26,
+     "routeRisk": "low",
+     "treatment": "MFN"
+    },
+    {
+     "id": "OIL-US",
+     "supplier": "Golden State Olive Co.",
+     "origin": "US",
+     "currency": "USD",
+     "unitCost": 7.4,
+     "dutyRate": 0,
+     "freightPerKg": 0.35,
+     "brokeragePerOrder": 85,
+     "unitsPerOrder": 1500,
+     "minOrderUnits": 500,
+     "leadDays": 8,
+     "routeRisk": "low",
+     "treatment": "CUSMA (0%)"
+    }
+   ]
+  },
+  {
+   "sku": "TOM-796",
+   "name": "Whole peeled tomatoes 796 ml",
+   "category": "Canned",
+   "hs": "2002.10",
+   "kgPerUnit": 0.85,
+   "shelfPrice": 2.79,
+   "unitsPerYear": 20000,
+   "currentOffer": "TOM-US",
+   "offers": [
+    {
+     "id": "TOM-US",
+     "supplier": "Heartland Canning",
+     "origin": "US",
+     "currency": "USD",
+     "unitCost": 1.4,
+     "dutyRate": 0,
+     "freightPerKg": 0.28,
+     "brokeragePerOrder": 85,
+     "unitsPerOrder": 6000,
+     "minOrderUnits": 500,
+     "leadDays": 7,
+     "routeRisk": "low",
+     "treatment": "CUSMA (0%)"
+    },
+    {
+     "id": "TOM-IT",
+     "supplier": "San Marzano Valley",
+     "origin": "IT",
+     "currency": "EUR",
+     "unitCost": 1.02,
+     "dutyRate": 0,
+     "freightPerKg": 0.55,
+     "brokeragePerOrder": 85,
+     "unitsPerOrder": 9000,
+     "minOrderUnits": 9000,
+     "leadDays": 32,
+     "routeRisk": "low",
+     "treatment": "MFN"
+    }
+   ]
+  },
+  {
+   "sku": "DAT-1K",
+   "name": "Medjool dates 1 kg",
+   "category": "Dried fruit",
+   "hs": "0804.10",
+   "kgPerUnit": 1.05,
+   "shelfPrice": 15.99,
+   "unitsPerYear": 4500,
+   "currentOffer": "DAT-US",
+   "offers": [
+    {
+     "id": "DAT-US",
+     "supplier": "Coachella Date Ranch",
+     "origin": "US",
+     "currency": "USD",
+     "unitCost": 7.1,
+     "dutyRate": 0,
+     "freightPerKg": 0.35,
+     "brokeragePerOrder": 85,
+     "unitsPerOrder": 1500,
+     "minOrderUnits": 500,
+     "leadDays": 10,
+     "routeRisk": "low",
+     "treatment": "CUSMA (0%)"
+    },
+    {
+     "id": "DAT-AE",
+     "supplier": "Al Noor Dates",
+     "origin": "AE",
+     "currency": "USD",
+     "unitCost": 6,
+     "dutyRate": 0,
+     "freightPerKg": 1.3,
+     "brokeragePerOrder": 85,
+     "unitsPerOrder": 2000,
+     "minOrderUnits": 500,
+     "leadDays": 34,
+     "routeRisk": "medium",
+     "treatment": "MFN"
+    }
+   ]
+  },
+  {
+   "sku": "HON-500",
+   "name": "Wildflower honey 500 g",
+   "category": "Pantry",
+   "hs": "0409.00",
+   "kgPerUnit": 0.6,
+   "shelfPrice": 8.99,
+   "unitsPerYear": 5000,
+   "currentOffer": "HON-US",
+   "offers": [
+    {
+     "id": "HON-US",
+     "supplier": "Prairie Gold Apiaries",
+     "origin": "US",
+     "currency": "USD",
+     "unitCost": 3.6,
+     "dutyRate": 0,
+     "freightPerKg": 0.35,
+     "brokeragePerOrder": 85,
+     "unitsPerOrder": 1500,
+     "minOrderUnits": 500,
+     "leadDays": 10,
+     "routeRisk": "low",
+     "treatment": "CUSMA (0%)"
+    },
+    {
+     "id": "HON-CA",
+     "supplier": "Fraser Valley Honey Co.",
+     "origin": "CA",
+     "currency": "CAD",
+     "unitCost": 5.6,
+     "dutyRate": 0,
+     "freightPerKg": 0.15,
+     "brokeragePerOrder": 0,
+     "unitsPerOrder": 1500,
+     "minOrderUnits": 500,
+     "leadDays": 3,
+     "routeRisk": "low",
+     "treatment": "Domestic"
+    }
+   ]
+  },
+  {
+   "sku": "PMO-500",
+   "name": "Pomegranate molasses 500 ml",
+   "category": "Pantry",
+   "hs": "2008.99",
+   "kgPerUnit": 0.7,
+   "shelfPrice": 7.49,
+   "unitsPerYear": 3500,
+   "currentOffer": "PMO-TR",
+   "offers": [
+    {
+     "id": "PMO-TR",
+     "supplier": "Ege Nar Foods",
+     "origin": "TR",
+     "currency": "TRY",
+     "unitCost": 92,
+     "dutyRate": 0.06,
+     "freightPerKg": 1.2,
+     "brokeragePerOrder": 85,
+     "unitsPerOrder": 2000,
+     "minOrderUnits": 500,
+     "leadDays": 30,
+     "routeRisk": "low",
+     "treatment": "MFN"
+    }
+   ]
+  },
+  {
+   "sku": "LOK-350",
+   "name": "Turkish delight 350 g",
+   "category": "Sweets",
+   "hs": "1704.90",
+   "kgPerUnit": 0.38,
+   "shelfPrice": 8.99,
+   "unitsPerYear": 2500,
+   "currentOffer": "LOK-TR",
+   "offers": [
+    {
+     "id": "LOK-TR",
+     "supplier": "Bosphorus Sweets",
+     "origin": "TR",
+     "currency": "TRY",
+     "unitCost": 110,
+     "dutyRate": 0.095,
+     "freightPerKg": 1.3,
+     "brokeragePerOrder": 85,
+     "unitsPerOrder": 1200,
+     "minOrderUnits": 500,
+     "leadDays": 30,
+     "routeRisk": "low",
+     "treatment": "MFN"
+    }
+   ]
+  },
+  {
+   "sku": "CAS-400",
+   "name": "Cashews 400 g",
+   "category": "Nuts",
+   "hs": "0801.32",
+   "kgPerUnit": 0.42,
+   "shelfPrice": 10.49,
+   "unitsPerYear": 6000,
+   "currentOffer": "CAS-VN",
+   "offers": [
+    {
+     "id": "CAS-VN",
+     "supplier": "Mekong Kernel Co.",
+     "origin": "VN",
+     "currency": "USD",
+     "unitCost": 3.8,
+     "dutyRate": 0,
+     "freightPerKg": 1.6,
+     "brokeragePerOrder": 85,
+     "unitsPerOrder": 3000,
+     "minOrderUnits": 500,
+     "leadDays": 45,
+     "routeRisk": "medium",
+     "treatment": "MFN"
+    },
+    {
+     "id": "CAS-IN",
+     "supplier": "Kerala Cashew Works",
+     "origin": "IN",
+     "currency": "USD",
+     "unitCost": 3.55,
+     "dutyRate": 0.025,
+     "freightPerKg": 1.5,
+     "brokeragePerOrder": 85,
+     "unitsPerOrder": 3000,
+     "minOrderUnits": 500,
+     "leadDays": 40,
+     "routeRisk": "medium",
+     "treatment": "MFN"
+    }
+   ]
+  },
+  {
+   "sku": "JUI-1L",
+   "name": "Mango juice 1 L",
+   "category": "Drinks",
+   "hs": "2009.89",
+   "kgPerUnit": 1.08,
+   "shelfPrice": 3.99,
+   "unitsPerYear": 9000,
+   "currentOffer": "JUI-US",
+   "offers": [
+    {
+     "id": "JUI-US",
+     "supplier": "Sunbelt Beverages",
+     "origin": "US",
+     "currency": "USD",
+     "unitCost": 1.45,
+     "dutyRate": 0,
+     "freightPerKg": 0.28,
+     "brokeragePerOrder": 85,
+     "unitsPerOrder": 5000,
+     "minOrderUnits": 500,
+     "leadDays": 7,
+     "routeRisk": "low",
+     "treatment": "CUSMA (0%)"
+    },
+    {
+     "id": "JUI-IN",
+     "supplier": "Alphonso Gold Exports",
+     "origin": "IN",
+     "currency": "USD",
+     "unitCost": 0.98,
+     "dutyRate": 0.085,
+     "freightPerKg": 0.45,
+     "brokeragePerOrder": 85,
+     "unitsPerOrder": 8000,
+     "minOrderUnits": 8000,
+     "leadDays": 42,
+     "routeRisk": "medium",
+     "treatment": "MFN"
+    }
+   ]
+  }
+ ]
+}

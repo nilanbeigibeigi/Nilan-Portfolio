@@ -1,0 +1,14 @@
+sku,name,category,hs,kg_per_unit,shelf_price,units_per_year,current_offer
+PIS-400,Roasted pistachios 400 g,Nuts,0802.51,0.42,12.99,9000,PIS-US
+ALM-500,Almonds 500 g,Nuts,0802.12,0.52,10.99,7000,ALM-US
+RIC-4K5,Basmati rice 4.5 kg,Grains,1006.30,4.55,17.99,12000,RIC-IN
+SAF-2G,Saffron 2 g,Spices,0910.20,0.03,14.99,3000,SAF-ES
+TEA-500,Black tea 500 g,Tea,0902.30,0.53,9.49,6000,TEA-IN
+OIL-1L,Extra virgin olive oil 1 L,Oils,1509.20,0.95,16.99,5000,OIL-IT
+TOM-796,Whole peeled tomatoes 796 ml,Canned,2002.10,0.85,2.79,20000,TOM-US
+DAT-1K,Medjool dates 1 kg,Dried fruit,0804.10,1.05,15.99,4500,DAT-US
+HON-500,Wildflower honey 500 g,Pantry,0409.00,0.6,8.99,5000,HON-US
+PMO-500,Pomegranate molasses 500 ml,Pantry,2008.99,0.7,7.49,3500,PMO-TR
+LOK-350,Turkish delight 350 g,Sweets,1704.90,0.38,8.99,2500,LOK-TR
+CAS-400,Cashews 400 g,Nuts,0801.32,0.42,10.49,6000,CAS-VN
+JUI-1L,Mango juice 1 L,Drinks,2009.89,1.08,3.99,9000,JUI-US

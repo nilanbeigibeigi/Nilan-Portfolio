@@ -1,0 +1,8 @@
+# Local, file-based warehouse: no server, no account. `dbt build --profiles-dir .`
+tariffpilot:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: tariffpilot.duckdb
+      threads: 4

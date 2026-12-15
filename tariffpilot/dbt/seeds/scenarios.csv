@@ -1,0 +1,7 @@
+scenario,label,fx_shock_pct,freight_pct,india_deal,target_margin
+today,Today,0,0,false,0.32
+us25,25% counter-tariff on US goods,0,0,false,0.32
+cad7,CAD falls 7%,7,0,false,0.32
+freight,Port disruption: freight +35%,0,35,false,0.32
+india,India–Canada deal: 0% duty on Indian goods,0,0,true,0.32
+worst,Bad year: US 25% + CAD −7% + freight +35%,7,35,false,0.32

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TariffPilot · Landed cost and tariff-shock planner for small importers</title>
+<meta name="description" content="TariffPilot shows a small importer the true landed cost of every product, what a tariff, currency or freight shock does to margins, and which supplier to switch to. Live Bank of Canada exchange rates." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--line:#e5e2da;--ink:#1d1f22;--mute:#666a70;--acc:#b4551d;--accbg:#fbeee5;--hdr:#1f2a24;
+ --ok:#2f7a3e;--okbg:#e6f3e8;--watch:#8a6a00;--watchbg:#fbf3d6;--thin:#c2410c;--thinbg:#fff0e4;--loss:#b42318;--lossbg:#fdecea;
+ --c1:#3c6e71;--c2:#9bb7a6;--c3:#d08c60;--c4:#b42318;--c5:#c9c2b3;--c6:#7d8b93;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121412;--card:#1b1e1c;--line:#2c312e;--ink:#ecebe6;--mute:#a2a59f;--acc:#f0965a;--accbg:#3a2518;--hdr:#0c110e;
+ --ok:#7fd18f;--okbg:#18301d;--watch:#f2cf5b;--watchbg:#332b0d;--thin:#ffab70;--thinbg:#3a2210;--loss:#ff8a80;--lossbg:#3a1714;--c1:#6fb0b3;--c2:#5f7e6c;--c3:#e2a47a;--c4:#ff8a80;--c5:#57534a;--c6:#8fa0a9}}
+:root[data-theme="dark"]{--bg:#121412;--card:#1b1e1c;--line:#2c312e;--ink:#ecebe6;--mute:#a2a59f;--acc:#f0965a;--accbg:#3a2518;--hdr:#0c110e;
+ --ok:#7fd18f;--okbg:#18301d;--watch:#f2cf5b;--watchbg:#332b0d;--thin:#ffab70;--thinbg:#3a2210;--loss:#ff8a80;--lossbg:#3a1714;--c1:#6fb0b3;--c2:#5f7e6c;--c3:#e2a47a;--c4:#ff8a80;--c5:#57534a;--c6:#8fa0a9}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:15px}
+a{color:var(--acc)}
+header{background:var(--hdr);color:#fff;padding:26px 16px 22px}
+.wrap{max-width:1140px;margin:0 auto}
+header .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+header h1{margin:0;font-size:26px;display:flex;align-items:center;gap:10px;letter-spacing:-.01em}
+header p{margin:6px 0 0;color:#c7d1cb;max-width:64ch}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pill{border:1px solid #3a4a41;border-radius:999px;padding:3px 10px;font-size:12.5px;color:#d7e2dc}
+.pill.live::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#7fd18f;margin-right:6px;vertical-align:1px}
+.pill.off::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#f2cf5b;margin-right:6px;vertical-align:1px}
+.themebtn{background:transparent;border:1px solid #3a4a41;color:#d7e2dc;border-radius:9px;padding:6px 10px;cursor:pointer;font:inherit;font-size:13px}
+main{max-width:1140px;margin:0 auto;padding:18px 16px 50px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+h2{font-size:17px;margin:0 0 10px}h3{font-size:12.5px;margin:16px 0 8px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.mute{color:var(--mute);font-size:13.5px}
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.presets button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:13.5px;cursor:pointer}
+.presets button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 22px}
+@media(max-width:820px){.controls{grid-template-columns:1fr 1fr}}@media(max-width:520px){.controls{grid-template-columns:1fr}}
+.ctl label{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600}
+.ctl label b{font-family:var(--mono);font-weight:600;color:var(--acc)}
+.ctl input[type=range]{width:100%;accent-color:var(--acc)}
+.ctl .row{display:flex;gap:6px;align-items:center}
+select,textarea,input[type=number]{font:inherit;font-size:14px;padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)}
+.toggle{display:flex;gap:8px;align-items:center;font-size:13.5px;font-weight:600;margin-top:6px}
+.toggle input{accent-color:var(--acc);width:17px;height:17px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+@media(max-width:820px){.kpis{grid-template-columns:1fr 1fr}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi b{display:block;font-family:var(--mono);font-size:21px;line-height:1.25}
+.kpi span{font-size:12.5px;color:var(--mute)}
+.kpi.bad b{color:var(--loss)}.kpi.good b{color:var(--ok)}
+.summary{font-size:15px;margin:0}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:20px 0 16px;overflow-x:auto}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 14px;font:inherit;font-weight:600;color:var(--mute);cursor:pointer;white-space:nowrap}
+.tabs button.on{color:var(--ink);border-color:var(--acc)}
+.panel{display:none}.panel.on{display:block}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{color:var(--mute);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;font-weight:600;white-space:nowrap}
+td.num{font-family:var(--mono);font-size:13px;white-space:nowrap;text-align:right}th.num{text-align:right}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--accbg)}tbody tr.sel{background:var(--accbg)}
+.chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
+.healthy{color:var(--ok);background:var(--okbg)}.watch{color:var(--watch);background:var(--watchbg)}.thin{color:var(--thin);background:var(--thinbg)}.losing{color:var(--loss);background:var(--lossbg)}
+.chip.plain{background:var(--accbg);color:var(--acc);text-transform:none;letter-spacing:0;font-weight:600}
+.stack{display:flex;height:14px;border-radius:4px;overflow:hidden;min-width:120px;background:var(--line);position:relative}
+.stack i{display:block;height:100%}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin:10px 0 0}
+.legend span::before{content:'';display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.detail{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}@media(max-width:820px){.detail{grid-template-columns:1fr}}
+.brk{width:100%;font-size:13.5px}.brk td{padding:6px 4px}.brk tr{cursor:default}.brk tr:hover{background:none}
+.opt{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.opt.best{border-color:var(--ok)}
+.opt .top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.alert{border-left:3px solid var(--c);background:var(--bgc);padding:9px 12px;border-radius:0 8px 8px 0;margin-bottom:8px;font-size:14px}
+textarea{width:100%;min-height:170px;font-family:var(--mono);font-size:12.5px}
+button.btn{border:1px solid var(--acc);background:var(--acc);color:#fff;padding:8px 13px;border-radius:9px;font:inherit;font-weight:600;font-size:13.5px;cursor:pointer}
+button.ghost{background:transparent;color:var(--acc)}
+.arch{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.arch div{flex:1;min-width:150px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px}
+.arch b{display:block;color:var(--acc);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;font-family:var(--mono);font-size:12.5px;white-space:pre-wrap}
+footer{max-width:1140px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top">
+    <div>
+      <h1><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f0965a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg>TariffPilot</h1>
+      <p>Know the true landed cost of every product, see what the next tariff, currency drop or freight spike does to your margins, and find the supplier to switch to before it hits.</p>
+    </div>
+    <button class="themebtn" id="theme" aria-label="Toggle light or dark theme">◐ Theme</button>
+  </div>
+  <div class="pills"><span class="pill" id="companyPill"></span><span class="pill off" id="fxPill">Loading Bank of Canada rates…</span></div>
+</div></header>
+
+<main>
+  <section class="card">
+    <h2>What if…</h2>
+    <div class="presets" id="presets"></div>
+    <div class="controls">
+      <div class="ctl"><label>Counter-tariff on US goods <b id="vUS">0%</b></label><input type="range" id="sUS" min="0" max="50" step="5" value="0" /></div>
+      <div class="ctl"><label>Canadian dollar weakens <b id="vFX">0%</b></label><input type="range" id="sFX" min="-10" max="20" step="1" value="0" /></div>
+      <div class="ctl"><label>Freight rates change <b id="vFR">0%</b></label><input type="range" id="sFR" min="-20" max="80" step="5" value="0" /></div>
+      <div class="ctl"><label>Extra tariff on another country <b id="vOT">0%</b></label>
+        <div class="row"><select id="oCountry"><option value="CN">China</option><option value="TR">Türkiye</option><option value="IN">India</option><option value="IT">Italy</option><option value="ES">Spain</option><option value="VN">Vietnam</option><option value="AE">UAE</option></select><input type="range" id="sOT" min="0" max="50" step="5" value="0" style="flex:1" /></div></div>
+      <div class="ctl"><label>Your target margin <b id="vTM">32%</b></label><input type="range" id="sTM" min="15" max="50" step="1" value="32" /></div>
+      <div class="ctl"><label style="visibility:hidden">x</label><label class="toggle"><input type="checkbox" id="sIN" /> India–Canada trade deal in force (0% duty on Indian goods)</label></div>
+    </div>
+  </section>
+
+  <section class="kpis" id="kpis"></section>
+  <section class="card"><p class="summary" id="summary"></p></section>
+
+  <nav class="tabs" role="tablist">
+    <button class="on" data-tab="products">Products</button>
+    <button data-tab="sourcing">Switch suppliers</button>
+    <button data-tab="invoice">Invoice → customs codes</button>
+    <button data-tab="alerts">Weekly alerts</button>
+    <button data-tab="how">How it works</button>
+  </nav>
+
+  <section class="panel on" id="p-products">
+    <div class="tablewrap"><table id="prodTable"><thead><tr>
+      <th>Product</th><th>Supplier · origin</th><th>Where the money goes</th><th class="num">Landed</th><th class="num">Shelf</th><th>Margin</th><th class="num">Price for target</th>
+    </tr></thead><tbody></tbody></table></div>
+    <div class="legend"><span style="--c:var(--c1)">Product cost</span><span style="--c:var(--c2)">Freight</span><span style="--c:var(--c3)">Duty</span><span style="--c:var(--c4)">Extra tariff</span><span style="--c:var(--c6)">Insurance + broker</span><span style="--c:var(--c5)">Your margin</span></div>
+    <div class="detail" id="detail"></div>
+  </section>
+
+  <section class="panel" id="p-sourcing"><div id="sourcing"></div></section>
+
+  <section class="panel" id="p-invoice">
+    <div class="detail" style="margin-top:0">
+      <div class="card">
+        <h2>Paste a supplier invoice</h2>
+        <p class="mute">CSV columns: description, qty, unit_price, currency, origin. TariffPilot suggests the customs (HS) code for each line, explains why, and prices the shipment with today's rates.</p>
+        <textarea id="invIn" spellcheck="false"></textarea>
+        <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="invGo">Read invoice</button><button class="btn ghost" id="invSample">Load sample</button></div>
+      </div>
+      <div class="card" id="invOut"><h2>Result</h2><p class="mute">Load the sample or paste your own lines.</p></div>
+    </div>
+  </section>
+
+  <section class="panel" id="p-alerts">
+    <div class="detail" style="margin-top:0">
+      <div class="card">
+        <h2>This week's email to the owner</h2>
+        <p class="mute">A scheduled AWS Lambda runs every Monday at 7 am. It pulls fresh Bank of Canada rates, re-prices the catalog under the scenario you saved, and emails only what changed.</p>
+        <div id="alertList"></div>
+      </div>
+      <div class="card">
+        <h2>How it runs on AWS</h2>
+        <div class="arch">
+          <div><b>EventBridge</b>Cron: Mondays 07:00 Pacific</div>
+          <div><b>Lambda (Python)</b>Fetches FX, computes landed cost, finds margin breaches</div>
+          <div><b>S3</b>Catalog + saved scenario in, weekly snapshot out</div>
+          <div><b>SNS</b>Emails the owner</div>
+        </div>
+        <p class="mute">All of it is defined in Terraform (<code>aws/terraform</code>), so it deploys with <code>terraform apply</code> and costs cents a month. The same formulas also run as dbt models on DuckDB (<code>dbt/</code>) for reporting, with tests that fail the build if a landed cost is missing or negative.</p>
+        <h3>Sample Lambda output</h3>
+        <pre id="lambdaJson"></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="p-how">
+    <div class="card">
+      <h2>How TariffPilot calculates landed cost</h2>
+      <p>For one unit: <b>product cost × FX</b> (the customs value in CAD) + <b>freight</b> (per kg × weight) + <b>duty</b> (rate × customs value) + <b>extra tariff / surtax</b> (scenario rate × customs value) + <b>insurance</b> (0.5% of value) + <b>broker fee</b> spread over the order. GST is shown but not added, because registered importers get it back as an input tax credit.</p>
+      <p>Margin = (shelf price − landed cost) ÷ shelf price. <span class="chip healthy">healthy</span> at or above your target, <span class="chip watch">watch</span> just below, <span class="chip thin">thin</span> more than 8 points below, <span class="chip losing">losing</span> below zero.</p>
+      <h3>Switching suppliers</h3>
+      <p>Every alternative offer is re-priced under the same scenario. TariffPilot only recommends a switch if it saves at least 5% per unit <i>and</i> doesn't add much supply risk. Risk is a 0–100 score from lead time, route risk, large minimum orders and whether the supplier is new to you. Cheapest isn't always best.</p>
+      <h3>Customs codes</h3>
+      <p>HS code suggestions come from explainable keyword rules (for example "pistachio" + "shelled" → 0802.52, ruling out in-shell). They are a starting point for a conversation with a customs broker, not a ruling.</p>
+      <h3>Data and honesty</h3>
+      <p>Exchange rates are live from the Bank of Canada Valet API (public data), with the 14 Dec 2026 rates as a fallback. "Northbeam Pantry Imports" and all suppliers are fictional. Prices and duty rates are illustrative. Real rates depend on the exact tariff item and trade agreement, so check the CBSA Customs Tariff before relying on a number.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Built by <b>Nilan Beigi</b> · JavaScript · Python (AWS Lambda) · Terraform · dbt + DuckDB · Bank of Canada Valet API · <a href="https://github.com/nilanbeigibeigi/Nilan-Portfolio/tree/main/tariffpilot" target="_blank" rel="noopener">Source code</a> · <a href="https://nilanbeigibeigi.github.io/Nilan-Portfolio/" target="_blank" rel="noopener">Portfolio</a></p>
+</footer>
+
+<script src="engine.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

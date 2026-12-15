@@ -1,0 +1,24 @@
+version: 2
+models:
+  - name: stg_offers
+    columns:
+      - name: offer_id
+        tests: [unique, not_null]
+      - name: fx_rate
+        description: "Bank of Canada CAD per unit of foreign currency (1 for CAD)"
+        tests: [not_null]
+  - name: fct_landed_cost
+    columns:
+      - name: landed_total
+        tests: [not_null]
+  - name: fct_product_margin
+    columns:
+      - name: status
+        tests:
+          - accepted_values:
+              arguments:
+                values: [healthy, watch, thin, losing]
+  - name: scenario_impact
+    columns:
+      - name: scenario
+        tests: [unique, not_null]

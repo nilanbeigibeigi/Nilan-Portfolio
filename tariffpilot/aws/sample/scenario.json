@@ -1,0 +1,18 @@
+{
+ "name": "bad-year (US 25% + CAD -7% + freight +35%)",
+ "surtax": {
+  "US": 25,
+  "IN": 0,
+  "IT": 0,
+  "ES": 0,
+  "TR": 0,
+  "CN": 0,
+  "VN": 0,
+  "AE": 0,
+  "CA": 0
+ },
+ "fxShockPct": 7,
+ "freightPct": 35,
+ "indiaDeal": false,
+ "targetMargin": 0.32
+}

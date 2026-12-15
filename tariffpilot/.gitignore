@@ -1,0 +1,8 @@
+aws/terraform/.terraform/
+aws/terraform/build/
+aws/terraform/*.tfstate*
+aws/terraform/.terraform.lock.hcl
+dbt/target/
+dbt/logs/
+dbt/*.duckdb
+__pycache__/
