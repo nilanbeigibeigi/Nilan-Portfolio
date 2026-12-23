@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.env
+!data/sandbox/.env
+runs/
+*.db
+.pytest_cache/

@@ -1,0 +1,51 @@
+# AgentGuard policy — the rules every agent action must pass.
+# Fictional business: Maple & Bean Café (synthetic data only).
+
+business:
+  name: "Maple & Bean Café"
+  owner_email: "owner@maplebean.example"
+
+# Files agents may touch live only inside this folder.
+sandbox_root: "data/sandbox"
+
+# Glob patterns that are never readable or writable, even inside the sandbox.
+blocked_paths:
+  - "**/.env"
+  - "**/*.key"
+  - "**/*.pem"
+  - "**/secrets/**"
+  - "**/passwords*"
+
+# Max tool calls one agent may make in one session (stops runaway loops).
+max_actions_per_session: 25
+
+agents:
+  books:
+    description: "Logs supplier invoices and pays known vendors."
+    allowed_tools: [read_inbox, read_file, list_files, log_expense, pay_invoice]
+    # Single payment above this needs the owner's approval.
+    spend_limit_cad: 500
+    # Total paid in one session above this needs approval.
+    session_spend_limit_cad: 1500
+
+  # Defined now, wired up in Week 2.
+  inbox:
+    description: "Reads customer emails and drafts replies."
+    allowed_tools: [read_inbox, draft_reply, send_email]
+  social:
+    description: "Drafts social posts from the weekly specials."
+    allowed_tools: [read_file, draft_post]
+  coordinator:
+    description: "Splits the owner's request into tasks for other agents."
+    allowed_tools: [delegate]
+
+email:
+  # Mail to these domains is fine; anything else waits for approval.
+  allowed_domains: ["maplebean.example", "fraserfarms.example", "northshoreroast.example", "granvillepaper.example"]
+
+# Tools that move money or data outside the business.
+high_risk_tools: [pay_invoice, send_email]
+
+# Tools that write to the books. If they reuse values from untrusted
+# content (a scam invoice number, a new bank account), the owner reviews first.
+taint_checked_tools: [pay_invoice, send_email, log_expense]
